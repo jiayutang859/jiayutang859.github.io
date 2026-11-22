@@ -144,7 +144,7 @@ cite { font-style: italic; }
 }
 
 .sec-title { font-size: clamp(1.7rem, 3vw, 2.25rem); margin-bottom: 0.75rem; }
-.sec-intro { color: var(--muted); max-width: 680px; margin-bottom: 2rem; font-size: 1.02rem; }
+.sec-intro { color: var(--muted); max-width: 680px; margin-bottom: 2rem; font-size: 0.95rem; line-height: 1.65; }
 .sec-hd-row { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.75rem; }
 .sec-hd-row .sec-intro { margin-bottom: 0; }
 .competence strong { color: var(--ink); font-weight: 600; }
@@ -757,32 +757,32 @@ a.work:hover .work-cta i { transform: translateX(3px); }
 /* ============================================================
    HOME — WHO I AM (two-column hero with integrated portrait)
    ============================================================ */
-.hero-inner.who { grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.85fr); gap: 3.5rem; min-height: auto; padding-top: 4rem; padding-bottom: 4.5rem; }
+.hero-inner.who { max-width: 920px; grid-template-columns: minmax(0, 1fr) 170px; align-items: start; gap: 2.5rem; min-height: auto; padding-top: 3.5rem; padding-bottom: 3.5rem; }
 .hero-heading .cn { font-family: var(--serif); font-weight: 400; color: var(--muted); font-size: 0.62em; letter-spacing: 0.04em; margin-left: 0.15em; white-space: nowrap; }
 
-.who-facts { display: flex; flex-direction: column; gap: 0.95rem; margin-bottom: 2rem; max-width: 620px; }
-.who-facts div { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 0.75rem; align-items: baseline; }
+.who-facts { display: flex; flex-direction: column; gap: 0.8rem; margin-bottom: 1.6rem; }
+.who-facts div { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 0.6rem; align-items: baseline; }
 .who-facts dt { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--warm); padding-top: 0.35rem; }
-.who-facts dd { font-size: 1.02rem; line-height: 1.65; color: var(--text); }
+/* Body copy matches the About page's .interest-text (0.95rem Inter) */
+.who-facts dd { font-size: 0.95rem; line-height: 1.65; color: var(--text); }
 .who-facts dd a { font-weight: 600; color: var(--ink); text-decoration: underline; text-decoration-color: var(--accent-bd); text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
 .who-facts dd a:hover { color: var(--accent); text-decoration-color: currentColor; }
-.who-facts .lead dd { font-size: 1.1rem; color: var(--ink); }
 
 /* Portrait: offset colour block + dashed ring, so it reads as a composition, not an ID photo */
-.portrait { position: relative; width: 100%; max-width: 340px; justify-self: center; margin: 0; }
+.portrait { position: relative; width: 100%; max-width: 170px; justify-self: end; margin: 0.5rem 0 0; }
 .portrait-frame { position: relative; }
 .portrait-frame::before {
-  content: ''; position: absolute; inset: 18px -18px -18px 18px; z-index: 0;
-  border-radius: 26px; background: var(--accent-lt);
+  content: ''; position: absolute; inset: 9px -9px -9px 9px; z-index: 0;
+  border-radius: 14px; background: var(--accent-lt);
 }
 .portrait-frame::after {
-  content: ''; position: absolute; width: 150px; height: 150px; left: -46px; top: -38px; z-index: 0;
+  content: ''; position: absolute; width: 76px; height: 76px; left: -23px; top: -19px; z-index: 0;
   border-radius: 50%; border: 1.5px dashed var(--warm-bd);
   animation: loopSpin 120s linear infinite;
 }
 .portrait-frame img {
   position: relative; z-index: 1; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: top center;
-  border-radius: 22px; box-shadow: 0 22px 48px rgba(28, 34, 48, 0.18); border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 12px; box-shadow: 0 12px 28px rgba(28, 34, 48, 0.16); border: 1px solid rgba(255, 255, 255, 0.7);
 }
 .portrait-tag {
   position: absolute; z-index: 2; left: -14px; bottom: 26px;
@@ -1071,8 +1071,8 @@ a.thought:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); tex
 
   .hero-inner, .hero-inner.who { grid-template-columns: 1fr; min-height: auto; padding: 2.5rem 1.5rem 3.5rem; gap: 2rem; }
   .hero-sub { max-width: 100%; }
-  .portrait { order: -1; max-width: 240px; margin: 0 auto; }
-  .portrait-frame::before { inset: 10px -10px -10px 10px; }
+  .portrait { order: -1; max-width: 120px; margin: 0 auto; justify-self: center; }
+  .portrait-frame::before { inset: 6px -6px -6px 6px; }
   .flow { grid-template-columns: 1fr; gap: 0; padding-top: 0; }
   .flow::before { left: 55px; right: auto; top: 20px; bottom: 20px; width: 3px; height: auto; background: linear-gradient(180deg, var(--s1), var(--s2), var(--s3), var(--s4), var(--s5)); }
   .stage { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 1.25rem; align-items: center; text-align: left; padding: 0.9rem 0; }
@@ -1173,7 +1173,7 @@ a.thought:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); tex
    HOME — CURRENT RESEARCH FOCUS
    ============================================================ */
 .focus-grid { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: 2.5rem; align-items: center; }
-.focus-statement { font-family: var(--serif); font-size: clamp(1.35rem, 2.3vw, 1.8rem); line-height: 1.42; color: var(--ink); margin-top: 0.6rem; }
+.focus-statement { font-size: 0.95rem; line-height: 1.65; color: var(--text); margin-top: 0.6rem; }
 .focus-statement em { font-style: normal; font-weight: 600; color: var(--accent); }
 .focus-fig { margin: 0; }
 .focus-art { width: 100%; height: auto; display: block; overflow: visible; }
