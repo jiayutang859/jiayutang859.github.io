@@ -42,11 +42,13 @@
   --shadow-md:  0 8px 28px rgba(28, 34, 48, 0.09);
   --header-h:   64px;
   --page-w:     none;    /* no fixed cap: content spans the window minus the gutters */
-  --gutter:     5%;      /* left/right page margin, a share of the window width */
+  --gutter:     5%;      /* left/right page margin on phones/tablets; 15% on desktop (below) */
   --fig-w:      37vw;    /* desktop picture width cap on Home and Research.
                             Area rule: width <= 37vw and height <= 100vh  =>  area <= 37% of the screen,
                             so each picture below also caps its width by its aspect ratio x 100vh. */
 }
+
+@media (min-width: 901px) { :root { --gutter: 15%; } }
 
 /* --- Base --- */
 html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 1rem); }
@@ -365,7 +367,9 @@ a.card:hover { text-decoration: none; transform: translateY(-3px); box-shadow: v
 .about-photo figcaption i { color: var(--accent); margin-right: 0.3rem; }
 .about-photo .fun { margin-top: 0.5rem; font-size: 0.8rem; font-style: italic; color: var(--muted); text-align: center; line-height: 1.5; }
 .about-top .page-hero { padding: 0; }
-.hero-with-photo { display: grid; grid-template-columns: minmax(0, 1fr) 240px; gap: 3rem; align-items: start; }
+/* About header: heading + research interest beside the photo; everything after spans the full width */
+.hero-with-photo { display: grid; grid-template-columns: minmax(0, 1fr) 240px; column-gap: 2rem; row-gap: 2.25rem; align-items: start; }
+.hero-with-photo .about-rest { grid-column: 1 / -1; }
 .about-story p { margin-bottom: 1rem; font-size: 1.02rem; line-height: 1.7; }
 .about-story p:last-child { margin-bottom: 0; }
 
@@ -1497,7 +1501,7 @@ a.focus-card:hover .fc-go { transform: translateX(3px); }
 .project-split { display: grid; grid-template-columns: minmax(0, 1fr) var(--fig-w); gap: 2rem; align-items: center; }
 /* Previous-research cards: each card (and so its diagram) is one picture-width wide */
 @media (min-width: 901px) {
-  #previous .work-grid.two { grid-template-columns: repeat(2, min(var(--fig-w), 133vh)); justify-content: center; }
+  #previous .work-grid.two { grid-template-columns: repeat(2, minmax(0, min(var(--fig-w), 133vh))); justify-content: center; }
 }
 .project-split .project-hd { flex-direction: column; align-items: flex-start; gap: 1rem; margin: 0; padding: 0; border-bottom: 0; }
 .project-split .project-hd .logo-slot { order: -1; justify-content: flex-start; }
