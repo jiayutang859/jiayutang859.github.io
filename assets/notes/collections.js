@@ -244,6 +244,12 @@ window.COLLECTIONS = {
     "date": "2026-10-16",
     "summary": "Three years of using AI, from shock and speed to anxiety and a loss of meaning. Why I reject push-button autonomy, let AI either propose or execute but never both, and keep the thinking for myself.",
     "link": "notes/ai-slightly-drunk-collaborator.html"
+  },
+  {
+    "title": "Universal Answers, or Universal Strategies",
+    "date": "2026-11-29",
+    "summary": "Machine learning usually means only one thing by generalization: a transferable rule that answers directly for a target it has never seen. There is a second kind we name far less often, where the search procedure transfers instead of the answer, and the two make different assumptions, produce different outputs and fail in different ways.",
+    "link": "notes/universal-answers-or-universal-strategies.html"
   }
 ],
 
