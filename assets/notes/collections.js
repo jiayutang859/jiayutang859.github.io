@@ -246,6 +246,12 @@ window.COLLECTIONS = {
     "link": "notes/ai-slightly-drunk-collaborator.html"
   },
   {
+    "title": "The Designs We Can Never Test",
+    "date": "2026-11-29",
+    "summary": "De novo generators now produce antibody designs far faster than anyone can test them, so people say the models have become too powerful. A high interface score satisfies a model, not a target, and the lesson transfers from gut microbiota: optimising an intermediate as though it were the objective produces visible monthly progress on a number whose relevance nobody has demonstrated.",
+    "link": "notes/designs-we-cannot-test.html"
+  },
+  {
     "title": "Universal Answers, or Universal Strategies",
     "date": "2026-11-29",
     "summary": "Machine learning usually means only one thing by generalization: a transferable rule that answers directly for a target it has never seen. There is a second kind we name far less often, where the search procedure transfers instead of the answer, and the two make different assumptions, produce different outputs and fail in different ways.",
