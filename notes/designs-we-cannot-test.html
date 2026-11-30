@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>The Designs We Can Never Test | Jiayu Tang</title>
-  <meta name="description" content="De novo generators now produce antibody designs far faster than anyone can test them. A high interface score satisfies a model, not a target — and optimising an intermediate as though it were the objective is an efficient way to produce confident nonsense.">
+  <title>A High Score Isn’t a Truth | Jiayu Tang</title>
+  <meta name="description" content="De novo generators produce antibody candidates far faster than any wet lab can test them, yet almost all the optimisation still happens on the model side. A confident computational score is a stand-in for biology until someone proves it correlates with a real-world outcome.">
   <meta name="author" content="Jiayu Tang">
   <meta name="robots" content="noindex, follow">
-  <meta property="og:title" content="The Designs We Can Never Test">
-  <meta property="og:description" content="De novo generators now produce antibody designs far faster than anyone can test them. A high interface score satisfies a model, not a target — and optimising an intermediate as though it were the objective is an efficient way to produce confident nonsense.">
+  <meta property="og:title" content="A High Score Isn’t a Truth">
+  <meta property="og:description" content="De novo generators produce antibody candidates far faster than any wet lab can test them, yet almost all the optimisation still happens on the model side. A confident computational score is a stand-in for biology until someone proves it correlates with a real-world outcome.">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://jiayutang859.github.io/notes/designs-we-cannot-test.html">
   <link rel="canonical" href="https://jiayutang859.github.io/notes/designs-we-cannot-test.html">
@@ -48,25 +48,23 @@
         <div class="wrap">
           <p style="margin-bottom:1rem"><a class="text-link" href="../notes.html#thoughts"><i class="fas fa-arrow-left"></i> All notes</a></p>
           <span class="eyebrow">Research methodology · November 2026</span>
-          <h1>The Designs We Can Never Test</h1>
+          <h1>A High Score Isn’t a Truth</h1>
         </div>
       </header>
 
       <div class="wrap prose note-prose blog">
 
-        <p><em>De novo</em> protein generators now produce designs far faster than anyone can experimentally test them. RFD4 can design several thousand antibody CDRs in an afternoon, and a wet lab that keeps pace with one in a thousand of them is doing well. And it is the generation side that is still being optimised.</p>
+        <p><em>De novo</em> protein generators are cranking out candidates way faster than anyone can actually test them in the lab. Recent models such as RFD4 can generate thousands of antibody CDRs in an afternoon, while a wet lab is doing great if it keeps up with one in a thousand. And yet, almost all the optimisation is still happening on the model side.</p>
 
-        <p>So people say the models have become too powerful. The models <em>are</em> powerful. But I think the distance between an accurate prediction and a value actually obtained is still a long one.</p>
+        <p>Because of this, you may hear a lot of talk about how the models have gotten “too powerful.” Yes, they’re powerful, but the gap between a confident prediction score and biological reality is still huge. For a computational score to actually mean something, we first have to prove it correlates with a real-world outcome. Until then, that score is just a stand-in — an “intermediate quantity.”</p>
 
-        <p>A design that ranks highly on interface confidence metrics has satisfied a model, not a target. For that score to become meaningful, the relationship between the score and the measured outcome has to have been established first. Until then, the score is still an intermediate quantity.</p>
+        <p>I learned this the hard way earlier, working on a <a class="text-link" href="from-interaction-to-outcome.html">clinical trial focused on the gut microbiome</a>. I read hundreds of <em>in vitro</em> studies showing that some nutrient or food boosts the levels of a “good” bacterium, and people jump to the conclusion with no hesitation: “this food is great for your health!” In reality, making that conclusion takes tons of effort, a massive chain of experiments. Having more “beneficial” microbes doesn’t automatically make you healthier. Gut bacteria rarely affect us directly; they break down substrates into metabolites, which have to get absorbed by your intestinal epithelial cells, enter the bloodstream, and make it to target organs and cells. Only at the very end of that relay race can you start talking about actual health benefits. Along the way, bacterial counts, metabolite levels, and even certain clinical markers are just middlemen standing in for the real goal.</p>
 
-        <p>This is a lesson I learned earlier, working on <a class="text-link" href="from-interaction-to-outcome.html">clinical trials in gut microbiota</a>. A great many <em>in vitro</em> studies find that some nutrient or some food significantly increases the abundance of a particular beneficial genus, and the conclusion then gets written as: this thing is "good for health." In fact there is a great deal to question in between, and a great many steps have been skipped. An increase in the abundance of a beneficial microbe is not an increase in health. Gut microbes usually do not act on the host directly; they transform substrates, the products are absorbed by the intestinal epithelium, enter systemic circulation, and finally reach organs and cells — and only then can you begin to speak of improved health. So several layers of mechanism sit inside the host&ndash;microbe interaction, and microbial abundance, metabolite concentrations, even certain clinical endpoints, are all intermediates standing in for "improved health."</p>
+        <p>Computational antibody design, which I started to work on recently, is stuck in the exact same trap. A great ipSAE score doesn’t guarantee the antibody will actually bind, a near-zero score doesn’t mean it cannot bind, and binding alone doesn’t mean it will neutralise an antigen.</p>
 
-        <p>Antibody design is in exactly the same position. An ipSAE score does not equal actual binding, and even binding does not mean the thing has been neutralised.</p>
+        <p>When we optimise an intermediate metric as if it were the real goal, we end up generating “highly productive nonsense”: celebrating monthly progress on a number that hasn’t been proven to matter in the lab.</p>
 
-        <p>Optimising an intermediate as though it were the objective is the most efficient way I know to talk highly productive nonsense, because every month brings visible progress on a number whose correlation has not been demonstrated.</p>
-
-        <p class="pull">Compute buys you more hypotheses. It does not buy you more truth per unit of time.</p>
+        <p class="pull">At the end of the day, only real experimental data can validate these scores and give those empty numbers a soul.</p>
 
       </div>
 

@@ -246,9 +246,9 @@ window.COLLECTIONS = {
     "link": "notes/ai-slightly-drunk-collaborator.html"
   },
   {
-    "title": "The Designs We Can Never Test",
+    "title": "A High Score Isn’t a Truth",
     "date": "2026-11-29",
-    "summary": "De novo generators now produce antibody designs far faster than anyone can test them, so people say the models have become too powerful. A high interface score satisfies a model, not a target, and the lesson transfers from gut microbiota: optimising an intermediate as though it were the objective produces visible monthly progress on a number whose relevance nobody has demonstrated.",
+    "summary": "De novo generators crank out antibody candidates far faster than any wet lab can test them, and almost all the optimisation still happens on the model side. The lesson transfers from gut microbiome trials: a score is a stand-in until someone proves it correlates with a real-world outcome, and optimising the stand-in produces highly productive nonsense.",
     "link": "notes/designs-we-cannot-test.html"
   },
   {
