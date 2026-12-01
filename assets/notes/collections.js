@@ -256,6 +256,12 @@ window.COLLECTIONS = {
     "date": "2026-11-29",
     "summary": "Machine learning usually means only one thing by generalization: a transferable rule that answers directly for a target it has never seen. There is a second kind we name far less often, where the search procedure transfers instead of the answer, and the two make different assumptions, produce different outputs and fail in different ways.",
     "link": "notes/universal-answers-or-universal-strategies.html"
+  },
+  {
+    "title": "Stop Now! You Should Minimize Your Publication Counts.",
+    "date": "2026-12-01",
+    "summary": "When writing, coding and even reviewing get cheap, a paper stops being a scarce signal, and the publication count becomes the least informative number on a CV. My bet is that the value is moving to what a paper describes but can’t contain: datasets, strategies, infrastructure and independent validation.",
+    "link": "notes/minimize-your-publication-count.html"
   }
 ],
 
