@@ -1187,12 +1187,25 @@ a.thought:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); tex
 /* ============================================================
    HOME — CURRENT RESEARCH FOCUS
    ============================================================ */
-.focus-grid { display: grid; grid-template-columns: minmax(0, 1fr) min(var(--fig-w), 76vh); gap: 2.5rem; align-items: center; }
-.focus-statement { font-size: 0.95rem; line-height: 1.65; color: var(--text); margin-top: 0.6rem; }
+/* Text on top, the project card below at full width, so its two figures have room to sit side by side. */
+.focus-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+.focus-intro { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 2.5rem; align-items: end; }
+.focus-intro .eyebrow { grid-column: 1 / -1; justify-self: start; }
+.focus-statement { font-size: 0.95rem; line-height: 1.65; color: var(--text); margin-top: 0.6rem; max-width: 74ch; }
 .focus-statement em { font-style: normal; font-weight: 600; color: var(--accent); }
 .focus-fig { margin: 0; }
 .focus-art { width: 100%; height: auto; display: block; overflow: visible; }
+/* Narrow card: the figures stack, binding first (its antigen bleeds into the card's top-right corner). */
 .focus-art.fz { margin-top: 1.1rem; padding-top: 1.1rem; border-top: 1px dashed var(--accent-bd); }
+@media (max-width: 1199px) { .focus-card .focus-art { max-width: 600px; margin-left: auto; margin-right: auto; } }   /* stacked: don't outgrow the drawing */
+/* Wide card: side by side, antibody left, binding right. The order is visual only (DOM order stays binding,
+   antibody), so the antigen still bleeds into the card corner and never over the other figure. */
+@media (min-width: 1200px) {
+  .focus-card .focus-fig { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 2.5rem; align-items: center; }
+  .focus-card .focus-fig::before { content: ""; position: absolute; left: 50%; top: 1.4rem; bottom: 0.9rem; border-left: 1px dashed var(--accent-bd); }
+  .focus-art.fb { order: 2; }
+  .focus-art.fz { order: 1; margin-top: 0; padding-top: 0; border-top: 0; }
+}
 .focus-art text { font-family: var(--sans); }
 .focus-art .fa-lbl { font-size: 12px; font-weight: 700; letter-spacing: 0.12em; }
 .focus-art .fa-lbl.seq { fill: var(--s1); } .focus-art .fa-lbl.str { fill: var(--s3); } .focus-art .fa-lbl.bind { fill: var(--accent); } .focus-art .fa-lbl.ag { fill: var(--ink); }
@@ -1441,7 +1454,8 @@ a.thought-feature:hover .work-cta i { transform: translateX(3px); }
 .stop-link { margin-top: 0.9rem; }
 
 @media (max-width: 900px) {
-  .focus-grid { grid-template-columns: 1fr; gap: 1.75rem; }
+  .focus-grid { gap: 1.75rem; }
+  .focus-intro { grid-template-columns: minmax(0, 1fr); row-gap: 1.4rem; }
   .work.wide.feature { grid-template-columns: 1fr; }
   .work.wide.feature .proj-viz { min-height: 0; }
   .work.wide.feature .work-body { padding: 1.5rem 1.6rem 1.7rem; }
