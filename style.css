@@ -1187,47 +1187,120 @@ a.thought:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); tex
 /* ============================================================
    HOME — CURRENT RESEARCH FOCUS
    ============================================================ */
-.focus-grid { display: grid; grid-template-columns: minmax(0, 1fr) min(var(--fig-w), 120vh); gap: 2.5rem; align-items: center; }
+.focus-grid { display: grid; grid-template-columns: minmax(0, 1fr) min(var(--fig-w), 76vh); gap: 2.5rem; align-items: center; }
 .focus-statement { font-size: 0.95rem; line-height: 1.65; color: var(--text); margin-top: 0.6rem; }
 .focus-statement em { font-style: normal; font-weight: 600; color: var(--accent); }
 .focus-fig { margin: 0; }
 .focus-art { width: 100%; height: auto; display: block; overflow: visible; }
+.focus-art.fz { margin-top: 1.1rem; padding-top: 1.1rem; border-top: 1px dashed var(--accent-bd); }
 .focus-art text { font-family: var(--sans); }
-.focus-art .fa-glow { fill: var(--accent-lt); opacity: 0.7; }
 .focus-art .fa-lbl { font-size: 12px; font-weight: 700; letter-spacing: 0.12em; }
-.focus-art .fa-lbl.seq { fill: var(--s1); } .focus-art .fa-lbl.str { fill: var(--s3); } .focus-art .fa-lbl.ctx { fill: #7c5cd6; } .focus-art .fa-lbl.ag { fill: #d9573e; }
+.focus-art .fa-lbl.seq { fill: var(--s1); } .focus-art .fa-lbl.str { fill: var(--s3); } .focus-art .fa-lbl.bind { fill: var(--accent); } .focus-art .fa-lbl.ag { fill: var(--ink); }
 .focus-art .fa-cap { font-size: 10.5px; fill: var(--muted); }
-.focus-art .fa-beads circle { fill: #fde4cc; stroke: var(--s1); stroke-width: 1.6; }
-.focus-art .fa-beads .mut { animation: faMut 4s ease-in-out infinite; }
-.focus-art .fa-beads .m2 { animation-delay: -2s; }
-.focus-art .fa-lead { fill: none; stroke-width: 1.6; stroke-dasharray: 3 4; }
-.focus-art .fa-lead.seq { stroke: var(--s1); } .focus-art .fa-lead.str { stroke: var(--s3); } .focus-art .fa-lead.ctx { stroke: #7c5cd6; }
-.focus-art .fa-ctx { fill: rgba(124, 92, 214, 0.1); stroke: #7c5cd6; stroke-width: 1.6; stroke-dasharray: 5 5; animation: faDash 6s linear infinite; }
-.focus-art .fa-ab .hc { fill: none; stroke: #2563eb; stroke-width: 14; stroke-linecap: round; stroke-linejoin: round; }
-.focus-art .fa-ab .lc { fill: none; stroke: #f59e0b; stroke-width: 10; stroke-linecap: round; }
-.focus-art .fa-ab .hinge { fill: #fff; stroke: #1b3f8f; stroke-width: 2; }
-.focus-art .fa-ab .cdr { fill: #22a06b; stroke: #fff; stroke-width: 2.5; }
-.focus-art .fa-ag { animation: faDock 4.5s ease-in-out infinite; }
-.focus-art .fa-ag .core { fill: #f6b3a6; stroke: #d9573e; stroke-width: 2.4; }
-.focus-art .fa-ag .sp path { fill: none; stroke: #d9573e; stroke-width: 2.4; stroke-linecap: round; }
-.focus-art .fa-ag .sp circle { fill: #d9573e; }
-.focus-art .fa-ag .epi { fill: #fff; stroke: #d9573e; stroke-width: 2; }
-.focus-art .fa-bind { fill: #22a06b; opacity: 0; transform-box: fill-box; transform-origin: center; animation: faBind 4.5s ease-out infinite; }
+.focus-art .fa-cap.ag { fill: var(--text); }
+.focus-art .fa-cap.part { font-weight: 600; }
+.focus-art .fa-tag { font-size: 11.5px; font-weight: 700; }
+.focus-art .fa-tag.fv { fill: #6a48c9; } .focus-art .fa-tag.par { fill: #14784f; } .focus-art .fa-tag.epi { fill: var(--ink); }
+.focus-art .fa-lead { fill: none; stroke-width: 1.5; stroke-dasharray: 3 3.5; stroke-linecap: round; }
+.focus-art .fa-lead.par { stroke: #1a9462; } .focus-art .fa-lead.epi { stroke: var(--ink); }
+
+/* figure 1 (binding): the Fv searches, locks onto the spike, and the antigen turns from red to green; one 5s loop */
+.focus-art .fb-ag .body { stroke-width: 2.2; }
+.focus-art .fb-ag .lat { fill: none; stroke-width: 1.2; opacity: 0.45; }
+.focus-art .fb-ag .stalk { fill: none; stroke-width: 7; stroke-linecap: round; }
+.focus-art .fb-ag .head { stroke-width: 1.6; }
+.focus-art .fb-ag.r .body, .focus-art .fb-ag.r .stalk { stroke: #d9573e; } .focus-art .fb-ag.r .lat { stroke: #e58a76; }
+.focus-art .fb-ag.r .head { fill: #f4a594; stroke: #c0392b; } .focus-art .fb-ag.r .cap { fill: #c0392b; }
+.focus-art .fb-ag.g .body, .focus-art .fb-ag.g .stalk { stroke: #1a9462; } .focus-art .fb-ag.g .lat { stroke: #5fbf93; }
+.focus-art .fb-ag.g .head { fill: #8ed3ae; stroke: #0f6e47; } .focus-art .fb-ag.g .cap { fill: #0f6e47; }
+.focus-art .fb-ag.g { animation: fbGreen 5s linear infinite; }
+.focus-art .fb-fv { animation: fbDock 5s ease-in-out infinite; }
+.focus-art .fb-follow { animation: fbFollow 5s ease-in-out infinite; }   /* label travels with the Fv but stays upright */
+.focus-art .fb-fv rect { stroke-width: 1.8; }
+.focus-art .fb-fv rect.vh { fill: #9cc0fb; stroke: #1b3f8f; } .focus-art .fb-fv rect.vl { fill: #fbd98f; stroke: #9a5b06; }
+.focus-art .fb-fv text { font-size: 13px; font-weight: 700; text-anchor: middle; dominant-baseline: central; }
+.focus-art .fb-fv text.vh { fill: #12306f; } .focus-art .fb-fv text.vl { fill: #45280a; }
+/* each CDR loop carries its own search angles (--a..--e) and its bound angle (--f) as inline custom properties */
+.focus-art .fb-loop { fill: none; stroke: #1a9462; stroke-width: 4.2; stroke-linecap: round; transform-box: fill-box; transform-origin: 50% 100%; transform: rotate(var(--f)); animation: fbFlex 5s ease-in-out infinite; }
+.focus-art .fb-loop.c3 { stroke: #0f6e47; }
+.focus-art .fb-ring { fill: none; stroke: #1a9462; stroke-width: 2.5; opacity: 0; transform-box: fill-box; transform-origin: center; animation: fbRing 5s ease-out infinite; }
+.focus-art .fb-st text { font-size: 11.5px; font-weight: 600; }
+.focus-art .fb-st.a circle { fill: #f59e0b; } .focus-art .fb-st.a text { fill: var(--muted); }
+.focus-art .fb-st.b circle { fill: #1a9462; } .focus-art .fb-st.b path { fill: none; stroke: #fff; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; } .focus-art .fb-st.b text { fill: #14784f; }
+.focus-art .fb-st.a { opacity: 0; animation: fbStA 5s linear infinite; }
+.focus-art .fb-st.b { animation: fbStB 5s linear infinite; }
+/* 0-54% approach and search, 54-92% bound (antigen greens from 60%), 92-100% release */
+@keyframes fbDock { 0%, 100% { transform: translate(-58px, 42px) rotate(-12deg); } 12% { transform: translate(-45px, 33px) rotate(10deg); } 24% { transform: translate(-32px, 23px) rotate(-8deg); } 36% { transform: translate(-19px, 14px) rotate(6deg); } 46% { transform: translate(-8px, 6px) rotate(-3deg); } 54%, 92% { transform: translate(0, 0) rotate(0deg); } }
+@keyframes fbFollow { 0%, 100% { transform: translate(-58px, 42px); } 12% { transform: translate(-45px, 33px); } 24% { transform: translate(-32px, 23px); } 36% { transform: translate(-19px, 14px); } 46% { transform: translate(-8px, 6px); } 54%, 92% { transform: translate(0, 0); } }
+@keyframes fbFlex { 0%, 100% { transform: rotate(var(--a)) scaleY(0.92); } 11% { transform: rotate(var(--b)) scaleY(1.1); } 22% { transform: rotate(var(--c)) scaleY(0.9); } 33% { transform: rotate(var(--d)) scaleY(1.08); } 44% { transform: rotate(var(--e)) scaleY(0.96); } 54%, 92% { transform: rotate(var(--f)) scaleY(1); } }
+@keyframes fbGreen { 0%, 60% { opacity: 0; } 86%, 95% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes fbRing { 0%, 53% { opacity: 0; transform: scale(0.5); } 57% { opacity: 0.8; } 72%, 100% { opacity: 0; transform: scale(2.2); } }
+@keyframes fbStA { 0%, 50% { opacity: 1; } 56%, 96% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes fbStB { 0%, 52% { opacity: 0; } 58%, 95% { opacity: 1; } 100% { opacity: 0; } }
+
+/* figure 2 (antibody): sequence panel = gene-segment bars over the FR / CDR regions they encode */
+.focus-art .fa-panel .bg { fill: var(--surface); stroke: var(--accent-bd); stroke-width: 1.2; }
+.focus-art .fa-panel text { text-anchor: middle; dominant-baseline: central; }
+.focus-art .fa-panel text.fa-lbl, .focus-art .fa-panel text.fa-cap { text-anchor: start; dominant-baseline: auto; }
+.focus-art .fa-panel .chip { font-size: 11.5px; font-weight: 700; }
+.focus-art .fa-panel rect.chip.h { fill: #2563eb; } .focus-art .fa-panel text.chip.h { fill: #fff; }
+.focus-art .fa-panel rect.chip.l { fill: #f59e0b; } .focus-art .fa-panel text.chip.l { fill: #45280a; }
+.focus-art .fa-gene text { font-size: 8.5px; font-weight: 700; letter-spacing: 0.02em; }
+.focus-art .fa-gene.h rect.v { fill: #2563eb; } .focus-art .fa-gene.h rect.d { fill: #0f2a66; } .focus-art .fa-gene.h rect.j { fill: #5b8def; }
+.focus-art .fa-gene.h text { fill: #fff; }
+.focus-art .fa-gene.l rect.v { fill: #f59e0b; } .focus-art .fa-gene.l rect.j { fill: #f8c55f; }
+.focus-art .fa-gene.l text { fill: #45280a; }
+.focus-art .fa-track rect { stroke: var(--surface); stroke-width: 1; }
+.focus-art .fa-track text { font-size: 9.5px; font-weight: 600; }
+.focus-art .fa-track.h rect.fr { fill: #dbe7fd; } .focus-art .fa-track.h text.fr { fill: #1b3f8f; }
+.focus-art .fa-track.l rect.fr { fill: #fdecc8; } .focus-art .fa-track.l text.fr { fill: #7a4a05; }
+.focus-art .fa-track rect.cdr { fill: #1a9462; } .focus-art .fa-track text.cdr { fill: #fff; }
+.focus-art .fa-track rect.c3 { fill: #0f6e47; }
+/* IgG: heavy chain blue, light chain amber; variable domains lighter; CDR loops green */
+.focus-art .fa-ab rect { stroke-width: 1.4; }
+.focus-art .fa-ab rect.ch { fill: #2563eb; stroke: #1b3f8f; }
+.focus-art .fa-ab rect.vh { fill: #9cc0fb; stroke: #1b3f8f; }
+.focus-art .fa-ab rect.cl { fill: #f59e0b; stroke: #9a5b06; }
+.focus-art .fa-ab rect.vl { fill: #fbd98f; stroke: #9a5b06; }
+.focus-art .fa-ab .cdr path { fill: none; stroke: #1a9462; stroke-width: 4.6; stroke-linecap: round; }
+.focus-art .fa-ab .cdr path.c3 { stroke: #0f6e47; }   /* CDR3 loops: at the VH-VL interface, centre of the paratope */
+.focus-art .fa-ab .hinge { fill: none; stroke: #1b3f8f; stroke-width: 2.4; stroke-linecap: round; }
+.focus-art .fa-ab .ss { fill: none; stroke: #1b3f8f; stroke-width: 1.3; stroke-linecap: round; }
+.focus-art .fa-ab rect.fa-lens { fill: rgba(124, 92, 214, 0.08); stroke: #7c5cd6; stroke-width: 1.5; stroke-dasharray: 5 5; animation: faDash 6s linear infinite; }
+.focus-art .fa-dom text { font-size: 7.6px; font-weight: 700; text-anchor: middle; dominant-baseline: central; stroke: none; }
+.focus-art .fa-dom text.ch { fill: #fff; } .focus-art .fa-dom text.vh { fill: #12306f; }
+.focus-art .fa-dom text.cl, .focus-art .fa-dom text.vl { fill: #45280a; }
+/* Fv close-up: framework drawn as a rigid block of beta-strands, CDR loops sway on top of it */
+.focus-art .fz-zoom { fill: none; stroke: #7c5cd6; stroke-width: 1.2; stroke-dasharray: 3 3.5; stroke-linecap: round; }
+.focus-art .fz-box .bg { fill: var(--surface); stroke: #cdbff2; stroke-width: 1.2; }
+.focus-art .fz-cap { font-size: 11px; font-weight: 700; text-anchor: middle; }
+.focus-art .fz-cap.cdr { fill: #14784f; } .focus-art .fz-cap.fr { fill: var(--ink); } .focus-art .fz-cap.if { fill: #6a48c9; font-size: 10px; font-weight: 600; }
+.focus-art .fz-if { fill: none; stroke: #7c5cd6; stroke-width: 1.6; stroke-dasharray: 0.1 4.5; stroke-linecap: round; }
+.focus-art .fz-dom .blk { stroke-width: 1.6; }
+.focus-art .fz-dom.h .blk { fill: #dbe7fd; stroke: #1b3f8f; } .focus-art .fz-dom.l .blk { fill: #fdecc8; stroke: #9a5b06; }
+.focus-art .fz-dom.h .strand { fill: #2563eb; } .focus-art .fz-dom.l .strand { fill: #f59e0b; }
+.focus-art .fz-dom .nm { font-size: 12px; font-weight: 700; text-anchor: middle; }
+.focus-art .fz-dom.h .nm { fill: #12306f; } .focus-art .fz-dom.l .nm { fill: #45280a; }
+.focus-art .fz-loop { fill: none; stroke: #1a9462; stroke-width: 4.4; stroke-linecap: round; stroke-linejoin: round; }
+.focus-art .fz-loop.c3 { stroke: #0f6e47; }
+.focus-art .fz-loop.ghost, .focus-art .fz-loop.live { transform-box: fill-box; transform-origin: 50% 100%; }
+.focus-art .fz-loop.ghost { opacity: 0.2; }
+.focus-art .fz-loop.ghost.n { transform: rotate(calc(var(--amp) * -1)); } .focus-art .fz-loop.ghost.p { transform: rotate(var(--amp)); }
+.focus-art .fz-loop.live { animation: fzFlex var(--t) ease-in-out var(--dl) infinite alternate; }
+/* Relative flexibility of the six CDR loops in the Fv close-up: --amp is how far a loop sways to each side
+   (the faded copies mark the extremes). H3 is widest; keep each at or below about 20deg so neighbours
+   and labels stay clear. */
+.focus-art .fz-h1 { --amp: 11deg; } .focus-art .fz-h2 { --amp: 13deg; } .focus-art .fz-h3 { --amp: 19deg; }
+.focus-art .fz-l1 { --amp: 11deg; } .focus-art .fz-l2 { --amp: 12deg; } .focus-art .fz-l3 { --amp: 14deg; }
+.focus-art .fz-name { font-size: 9.5px; font-weight: 700; fill: #14784f; text-anchor: middle; }
 .focus-art .fa-arrow { fill: none; stroke: var(--muted); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 .focus-art .fa-arrow.thin { stroke-width: 2; }
-.focus-art .fa-out rect { fill: var(--surface); stroke: var(--accent-bd); stroke-width: 1.5; }
-.focus-art .fa-out text, .focus-art .fa-goal text { font-size: 12.5px; font-weight: 700; }
-.focus-art .fa-out text { fill: var(--ink); }
-.focus-art .fa-out .ok { fill: #22a06b; }
-.focus-art .fa-out .okc { fill: none; stroke: #fff; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.focus-art .fa-goal text { font-size: 11.5px; font-weight: 700; fill: #fff; }
 .focus-art .fa-goal rect { fill: var(--accent); }
-.focus-art .fa-goal text { fill: #fff; }
 .focus-art .fa-goal .wand { fill: none; stroke: #fff; stroke-width: 3; stroke-linecap: round; }
 .focus-art .fa-goal .star { fill: #fde68a; transform-box: fill-box; transform-origin: center; animation: twinkle 2.4s ease-in-out infinite; }
-@keyframes faMut { 0%, 35% { fill: #fde4cc; } 50%, 85% { fill: #22a06b; } 100% { fill: #fde4cc; } }
 @keyframes faDash { to { stroke-dashoffset: -40; } }
-@keyframes faDock { 0%, 100% { transform: translate(10px, -10px); } 40%, 80% { transform: translate(0, 0); } }
-@keyframes faBind { 0%, 40% { opacity: 0; transform: scale(0.4); } 50% { opacity: 0.6; } 80%, 100% { opacity: 0; transform: scale(2.4); } }
+@keyframes fzFlex { from { transform: rotate(calc(var(--amp) * -1)); } to { transform: rotate(var(--amp)); } }
 
 /* Selected work — the current project, featured large */
 .work.wide.feature { grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.15fr); }
@@ -1495,7 +1568,9 @@ a.focus-card:hover .fc-go { transform: translateX(3px); }
 .fv-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem 1.25rem; margin-top: 0.75rem; font-size: 0.82rem; color: var(--muted); }
 .fv-legend span { display: inline-flex; align-items: center; gap: 0.4rem; }
 .fv-legend .mol-src a { color: inherit; text-decoration: underline; text-decoration-color: var(--border); text-underline-offset: 3px; }
+.fv-legend .mol-note { display: block; flex-basis: 100%; text-align: center; }   /* a sentence with an inline link: must not be a flex row */
 .swatch-cdr { background: #c3c9d4; }
+.swatch-antigen { background: #e0705a; }
 @media (max-width: 600px) { .fv-panel { height: 260px; } }
 /* Current project card: text left, rotating Fv right */
 .project-split { display: grid; grid-template-columns: minmax(0, 1fr) var(--fig-w); gap: 2rem; align-items: center; }

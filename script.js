@@ -105,10 +105,10 @@ document.querySelectorAll('[data-shelf]').forEach(btn => {
   if (location.hash === '#' + shelf.id) setOpen(true);   // deep links still work
 });
 
-// --- Rotating 3D antibody inside a .mol-panel ---
-// <div id="molViewer" data-pdb="..." data-scheme="fv|igg">: "fv" = germline Fv (PDB 5I19),
-// "igg" = whole human IgG1 (PDB 1HZH, the default).
-const MOL_HEAVY = '#2563eb', MOL_LIGHT = '#f59e0b', MOL_CDR = '#c3c9d4';
+// --- Rotating 3D structures, one per .mol-viewer inside a .mol-panel ---
+// <div class="mol-viewer" data-pdb="..." data-scheme="fv|ha|igg">: "fv" = germline Fv (PDB 5I19),
+// "ha" = CR9114 Fabs on the trimeric H1 HA stem (PDB 5CJQ), "igg" = whole human IgG1 (PDB 1HZH, the default).
+const MOL_HEAVY = '#2563eb', MOL_LIGHT = '#f59e0b', MOL_CDR = '#c3c9d4', MOL_ANTIGEN = '#e0705a';
 
 // Colours the 5I19 Fv: frameworks by chain, CDRs muted so the frameworks read first.
 // CDR spans are IMGT definitions mapped onto 5I19's sequential residue numbers.
@@ -120,6 +120,18 @@ function colorFv(viewer) {
   viewer.setStyle({ chain: 'L', resi: CDR.L }, { cartoon: { color: MOL_CDR } });
 }
 
+// Colours the 5CJQ assembly: HA stem trimer as the antigen, three CR9114 Fabs by chain, CDRs muted.
+// Chain IDs and the sequential residue numbers are the ones written by the trimmed file (see its REMARKs).
+function colorHa(viewer) {
+  const HEAVY = ['H', 'I', 'J'], LIGHT = ['L', 'M', 'N'], STEM = ['A', 'B', 'C', 'D', 'E', 'F'];
+  const CDR = { H: ['26-33', '51-58', '97-110'], L: ['25-32', '50-52', '89-99'] };
+  viewer.setStyle({ chain: STEM },  { cartoon: { color: MOL_ANTIGEN } });
+  viewer.setStyle({ chain: HEAVY }, { cartoon: { color: MOL_HEAVY } });
+  viewer.setStyle({ chain: LIGHT }, { cartoon: { color: MOL_LIGHT } });
+  viewer.setStyle({ chain: HEAVY, resi: CDR.H }, { cartoon: { color: MOL_CDR } });
+  viewer.setStyle({ chain: LIGHT, resi: CDR.L }, { cartoon: { color: MOL_CDR } });
+}
+
 function colorIgg(viewer) {
   viewer.setStyle({ chain: 'H' }, { cartoon: { color: MOL_HEAVY } });
   viewer.setStyle({ chain: 'K' }, { cartoon: { color: '#3b82f6' } });
@@ -127,11 +139,15 @@ function colorIgg(viewer) {
   viewer.setStyle({ chain: 'M' }, { cartoon: { color: '#fbbf24' } });
 }
 
-(function initMolecule() {
-  const el     = document.getElementById('molViewer');
-  const panel  = el && el.closest('.mol-panel');
-  if (!el) return;
+const MOL_SCHEMES = {
+  fv:  { color: colorFv,  zoom: () => 1.05, spin: 0.6 },
+  ha:  { color: colorHa,  zoom: () => 1.1,  spin: 0.5 },
+  // Tall panels (the featured card) need a little more room around the molecule
+  igg: { color: colorIgg, zoom: el => (el.clientHeight > el.clientWidth * 1.1 ? 0.6 : 0.95), spin: 0.5 },
+};
 
+document.querySelectorAll('.mol-viewer').forEach(function initMolecule(el) {
+  const panel = el.closest('.mol-panel');
   const fail = () => { if (panel) panel.classList.add('failed'); };
 
   if (!window.$3Dmol) { fail(); return; }
@@ -142,20 +158,19 @@ function colorIgg(viewer) {
   } catch (e) { fail(); return; }
   if (!viewer) { fail(); return; }
 
-  const isFv = el.dataset.scheme === 'fv';
+  const scheme = MOL_SCHEMES[el.dataset.scheme] || MOL_SCHEMES.igg;
   fetch(el.dataset.pdb || 'assets/data/1hzh-backbone.pdb')
     .then(r => { if (!r.ok) throw new Error(r.status); return r.text(); })
     .then(pdb => {
       viewer.addModel(pdb, 'pdb');
-      (isFv ? colorFv : colorIgg)(viewer);
+      scheme.color(viewer);
       viewer.zoomTo();
-      // Tall panels (the featured card) need a little more room around the molecule
-      viewer.zoom(isFv ? 1.05 : el.clientHeight > el.clientWidth * 1.1 ? 0.6 : 0.95);
+      viewer.zoom(scheme.zoom(el));
       viewer.render();
 
-      if (!reduceMotion) viewer.spin('y', isFv ? 0.6 : 0.5);
+      if (!reduceMotion) viewer.spin('y', scheme.spin);
 
       window.addEventListener('resize', () => viewer.resize(), { passive: true });
     })
     .catch(fail);
-})();
+});
