@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Collections | Jiayu Tang</title>
+  <meta name="description" content="Collections by Jiayu Tang: thoughts, photography, and chef time. What I enjoy when I am not working.">
+  <meta name="author" content="Jiayu Tang">
+  <meta name="robots" content="noindex, follow">
+  <link rel="canonical" href="https://jiayutang859.github.io/collections.html">
+  <meta property="og:title" content="Collections | Jiayu Tang">
+  <meta property="og:description" content="Thoughts, photography, and chef time. What I enjoy when I am not working.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://jiayutang859.github.io/collections.html">
+
+  <link rel="icon" href="/favicon.ico?v=3" sizes="48x48">
+  <link rel="icon" href="/assets/icons/favicon-96.png?v=3" type="image/png" sizes="96x96">
+  <link rel="icon" href="/assets/icons/favicon-192.png?v=3" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png?v=3">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous">
+  <link rel="stylesheet" href="style.css?v=20261217c">
+</head>
+<body class="collections-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="brand" href="./">
+        <span class="brand-name">Jiayu Tang</span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false" aria-controls="siteNav"><i class="fas fa-bars"></i></button>
+      <nav class="site-nav" id="siteNav" aria-label="Main">
+        <ul>
+          <li><a href="./">Home</a></li>
+          <li><a href="research.html">Research</a></li>
+          <li><a href="notes.html">About</a></li>
+          <li><a href="collections.html" aria-current="page">Collections</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ===== MASTHEAD + THREE PANELS (Thoughts · Photography · Chef time) ===== -->
+    <section class="col-stage">
+      <div class="wrap">
+        <header class="col-mast">
+          <h1 class="col-title" aria-label="Collections">Collec-<br>tions</h1>
+          <p class="col-sub">When I am not working,<br>I enjoy these...</p>
+        </header>
+
+        <!-- Each panel opens on its signature slide, then rotates. Clicking opens the full set below. -->
+        <div class="col-panels">
+          <button class="col-panel" type="button" data-panel="thoughts" aria-expanded="false" aria-controls="thoughts">
+            <span class="col-frame" id="panel-thoughts"></span>
+            <span class="col-label"><strong>Thoughts</strong><span class="col-count" id="count-thoughts"></span></span>
+          </button>
+          <button class="col-panel" type="button" data-panel="photography" aria-expanded="false" aria-controls="photography">
+            <span class="col-frame" id="panel-photography"></span>
+            <span class="col-label"><strong>Photography</strong><span class="col-count" id="count-photography"></span></span>
+          </button>
+          <button class="col-panel" type="button" data-panel="chef" aria-expanded="false" aria-controls="chef">
+            <span class="col-frame" id="panel-chef"></span>
+            <span class="col-label"><strong>Chef time</strong><span class="col-count" id="count-chef"></span></span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== THOUGHTS ===== -->
+    <section class="shelf-section col-shelf" id="thoughts" hidden>
+      <div class="wrap">
+        <h2 class="col-shelf-title">Thoughts</h2>
+        <div class="thoughts" id="thought-fragments"></div>
+        <div class="thoughts" id="thought-longer"></div>
+        <!--
+          Longer notes: copy notes/_template.html to notes/<slug>.html (no leading underscore),
+          write it, then add an entry (title, date, two-sentence summary, link) to longer[]
+          in assets/notes/collections.js. Cards are sorted newest first by date.
+          Short fragments: add an object to the thoughts[] array in the same file.
+        -->
+      </div>
+    </section>
+
+    <!-- ===== PHOTOGRAPHY ===== -->
+    <section class="shelf-section col-shelf" id="photography" hidden>
+      <div class="wrap">
+        <h2 class="col-shelf-title">Photography</h2>
+        <div class="photo-grid" id="photo-grid" aria-label="Photographs"></div>
+      </div>
+    </section>
+
+    <!-- ===== CHEF TIME ===== -->
+    <section class="shelf-section col-shelf" id="chef" hidden>
+      <div class="wrap">
+        <h2 class="col-shelf-title">Chef time</h2>
+        <div class="photo-grid" id="chef-grid" aria-label="Chef time pictures"></div>
+      </div>
+    </section>
+
+    <dialog class="lightbox" id="lightbox" aria-label="Picture">
+      <button class="lb-close" type="button" aria-label="Close"><i class="fas fa-xmark"></i></button>
+      <button class="lb-prev" type="button" aria-label="Previous picture"><i class="fas fa-chevron-left"></i></button>
+      <figure><img alt=""><figcaption class="lb-cap"></figcaption></figure>
+      <button class="lb-next" type="button" aria-label="Next picture"><i class="fas fa-chevron-right"></i></button>
+    </dialog>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div>
+        <div class="footer-name">Jiayu Tang</div>
+      </div>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="research.html">Research</a><a href="notes.html">About</a><a href="collections.html">Collections</a>
+      </nav>
+      <div class="footer-social">
+        <a href="mailto:jasper.tang859@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
+        <a href="https://www.linkedin.com/in/jiayu-tang-04597628a/" aria-label="LinkedIn" target="_blank" rel="noopener"><i class="fab fa-linkedin-in"></i></a>
+        <a href="https://scholar.google.com/citations?user=CdDGp14AAAAJ&amp;hl=en" aria-label="Google Scholar" target="_blank" rel="noopener"><i class="fab fa-google-scholar"></i></a>
+        <a href="https://github.com/jiayutang859" aria-label="GitHub" target="_blank" rel="noopener"><i class="fab fa-github"></i></a>
+      </div>
+      <p class="footer-note">© 2026 Jiayu Tang · Last updated December 2026</p>
+    </div>
+  </footer>
+
+  <button class="back-top" id="backTop" aria-label="Back to top"><i class="fas fa-arrow-up"></i></button>
+  <script src="assets/notes/collections.js?v=20261217"></script>
+  <script src="assets/notes/notes.js?v=20261217"></script>
+  <script src="script.js?v=20261214" defer></script>
+  <!-- Visitor counts: GoatCounter (no cookies, no personal data, so no consent banner). Dashboard: https://jaspertang859.goatcounter.com -->
+  <script data-goatcounter="https://jaspertang859.goatcounter.com/count"
+          async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

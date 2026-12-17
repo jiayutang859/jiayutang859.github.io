@@ -17,7 +17,8 @@ Live at <https://jiayutang859.github.io>.
 |------|---------|
 | `index.html` | Home: hero with portrait (Now · Path), Current Research Focus card, contact section |
 | `research.html` | Research path (three-field timeline + a competence paragraph), current research (with a rotating IGHV3-23/IGKV1-39 germline Fv, PDB 5I19), previous M.Sc. projects (trial and systematic review, with registry links), contact section |
-| `notes.html` | About (nav label "About"; the URL stays notes.html): publications and awards beside the M.S. graduation photo, then thoughts (newest first, rendered from `assets/notes/collections.js`), then buttons that open a bookshelf, a cinema shelf, and a photo gallery |
+| `notes.html` | About (nav label "About"; the URL stays notes.html): research interest, publications, awards, and funding beside the M.S. graduation photo |
+| `collections.html` | Collections: three rotating panels (Thoughts, Photography, Chef time) on a khaki page; clicking a panel opens its full set below. Rendered from `assets/notes/collections.js` |
 | `studio/` | Photography site (separate design, see `studio/README.md`) |
 
 ## Shared files
@@ -31,8 +32,9 @@ Live at <https://jiayutang859.github.io>.
 | `assets/graduation-ms.jpg` | Graduation portrait (About page); the full-resolution `Graduation_MS.JPG` is gitignored |
 | `assets/logos/` | Institution, journal, and tool logos (Wikimedia Commons, Simple Icons, official sites) |
 | `assets/data/1hzh-backbone.pdb` | Backbone-only human IgG1 structure (PDB 1HZH) rendered with 3Dmol.js |
-| `assets/notes/collections.js` | Content for the Notes page: `books[]`, `films[]`, `thoughts[]`, `longer[]`, `photos[]`. Edit this to add items |
-| `assets/notes/notes.js` | Renders the collections into `notes.html` (shelves, note cards, gallery, lightbox) |
+| `assets/notes/collections.js` | Content for the Collections page: `thoughts[]`, `longer[]`, `photos[]`, `chef[]`. Edit this to add items |
+| `assets/notes/notes.js` | Renders the collections into `collections.html` (rotating panels, note cards, picture grids, lightbox) |
+| `assets/collections/` | Web copies of the Collections pictures (1800px + 900px `thumb/`); originals stay in `studio/photography` and `studio/chef_time`, which are gitignored |
 | `assets/notes/books/`, `films/`, `photos/` | Book covers and posters (identification use; rights stay with publishers and studios) and web-sized copies of selected studio photographs |
 
 The header and footer are repeated in every page. If you change the navigation,
@@ -41,24 +43,21 @@ linked from the footer and the About page, not the main nav.
 
 ---
 
-## Adding to the Notes page
+## Adding to the Collections page
 
-Everything on Notes comes from `assets/notes/collections.js`:
+Everything on Collections comes from `assets/notes/collections.js`:
 
-- **A book or film:** add an object to `books[]` or `films[]`; drop the cover or
-  poster into `assets/notes/books/` or `assets/notes/films/` (portrait, ~600–700 px
-  wide is plenty). Fill in `note` only with your own words; it shows under the item.
 - **A short thought:** add `{ "date": "YYYY-MM-DD", "text": "…", "tags": [...] }`
   to `thoughts[]`, newest first.
 - **A longer note:** copy `notes/_template.html` to `notes/<slug>.html` (drop the
   leading underscore: GitHub Pages does not publish files that start with `_`),
   write it, then set that entry's `link` and change `status` from "In draft" to a date.
-- **Display caps:** `notes.js` shows the first 10 books and the 10 newest
-  photographs from each calendar year. Extra entries stay in the data file and are
-  simply not rendered; change `BOOK_LIMIT` or `PHOTOS_PER_YEAR` to show more.
-- **A photograph:** put a web-sized copy in `assets/notes/photos/` and add
-  `{ src, w, h, date, camera, lens, caption, place }` to `photos[]`. Leave `caption`
-  and `place` empty rather than guessing.
+- **A photograph or a dish:** put the original in `studio/photography/` or
+  `studio/chef_time/` (gitignored), save an 1800px copy in
+  `assets/collections/<photography|chef>/` and a 900px copy in its `thumb/` folder,
+  then add an entry to `photos[]` or `chef[]`. The first entry of each array is the
+  signature picture its panel opens on.
+- **Rotation rhythm:** `slideTiming()` in `assets/notes/notes.js`.
 
 ## Previewing locally
 

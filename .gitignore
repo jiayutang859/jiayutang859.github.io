@@ -15,3 +15,10 @@ Graduation_MS.jpg
 
 # PhD application materials — transcripts, diplomas, SOP; never publish
 application-uf-cbs/
+
+# Full-resolution originals for the Collections page (web copies live in assets/collections/)
+studio/photography/
+studio/chef_time/
+
+# Book PDFs — personal reading copies, never publish
+assets/books/
