@@ -1519,18 +1519,20 @@ a.focus-card:hover .fc-more i { transform: translateX(4px); }
 .fv-legend span { display: inline-flex; align-items: center; gap: 0.4rem; }
 .fv-legend .mol-src a { color: inherit; text-decoration: underline; text-decoration-color: var(--border); text-underline-offset: 3px; }
 @media (max-width: 600px) { .fv-panel { height: 260px; } }
-/* Current project card: text left, rotating Fv right */
-.project-split { display: grid; grid-template-columns: minmax(0, 1fr) var(--fig-w); gap: 2rem; align-items: center; }
+/* Current project card: text left (30%), rotating structure right (70%) */
+.project-split { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 7fr); gap: 1.5rem; align-items: center; }
 /* Previous-research cards: each card (and so its diagram) is one picture-width wide */
 @media (min-width: 901px) {
   #previous .work-grid.two { grid-template-columns: repeat(2, minmax(0, min(var(--fig-w), 133vh))); justify-content: center; }
 }
 .project-split .project-hd { flex-direction: column; align-items: flex-start; gap: 1rem; margin: 0; padding: 0; border-bottom: 0; }
 .project-split .project-hd .logo-slot { order: -1; justify-content: flex-start; }
-.project-split .fv-panel { height: 320px; }
-@media (max-width: 800px) {
+.project-split .project-hd h2 { font-size: clamp(1.25rem, 1.75vw, 1.75rem); }
+.project-split .fv-panel { height: clamp(440px, 36vw, 620px); }
+@media (max-width: 1000px) {
   .project-split { grid-template-columns: 1fr; gap: 1.25rem; }
-  .project-split .fv-panel { height: 260px; }
+  .project-split .project-hd h2 { font-size: 1.45rem; }
+  .project-split .fv-panel { height: clamp(260px, 50vw, 420px); }
 }
 
 /* Publications: title line, then "authors et al. · Journal, Year" */
@@ -1547,10 +1549,10 @@ a.focus-card:hover .fc-more i { transform: translateX(4px); }
    rotating portrait panels: Thoughts · Photography · Chef time.
    ============================================================ */
 body.collections-page {
-  --paper: #ebe3d0; --surface: #f4eee0; --surface-2: #e2d9c3; --border: #cfc4aa;
+  --paper: #f8f0da; --surface: #fdf8ea; --surface-2: #f0e5c8; --border: #dccfa9;
   --ink: #111; --text: #111; --muted: #111;
 }
-.collections-page .site-header { background: rgba(235, 227, 208, 0.88); }
+.collections-page .site-header { background: rgba(248, 240, 218, 0.88); }
 .collections-page .site-nav a, .collections-page .brand-name { color: #111; }
 .collections-page .site-footer { margin-top: 0; }
 
@@ -1599,17 +1601,17 @@ img.col-slide { object-fit: cover; }
 
 /* ============================================================
    Tie-dye page backgrounds
-   One fixed layer behind each page at 25% opacity. Each page sets two dye
+   One fixed layer behind each page, at 25% opacity unless --dye-o says otherwise. Each page sets two dye
    colours (--dye-a, --dye-b) through a class on <body>; the pattern is shared:
    soft colour pools plus two sets of uneven rings, like cloth bound in two places.
    ============================================================ */
 body.page-home       { --dye-a: #fbe58a; --dye-b: #7cc4f2; }   /* light yellow + sky blue */
 body.page-research   { --dye-a: #a9d4f7; --dye-b: #f79a45; }   /* light blue + orange */
-body.page-about      { --dye-a: #b5e6b0; --dye-b: #1f6b3a; }   /* light green + dark green */
-body.collections-page{ --dye-a: #cdb98a; --dye-b: #8a5a33; }   /* khaki + brown */
+body.page-about      { --dye-a: #9fdca6; --dye-b: #ffffff; --dye-o: 0.6; }   /* light green + white */
+body.collections-page{ --dye-a: #e8c98c; --dye-b: #fff6e6; --dye-o: 0.75; }   /* bright khaki + cream */
 body[class*="page"]::before {
   content: ""; position: fixed; inset: -12%; z-index: -1; pointer-events: none;
-  opacity: 0.25; filter: blur(22px);
+  opacity: var(--dye-o, 0.25); filter: blur(22px);
   background:
     radial-gradient(38% 34% at 12% 14%, var(--dye-a) 0 45%, transparent 100%),
     radial-gradient(36% 40% at 88% 22%, var(--dye-b) 0 40%, transparent 100%),
