@@ -426,6 +426,7 @@ a.card:hover { text-decoration: none; transform: translateY(-3px); box-shadow: v
 .project-hd { display: flex; justify-content: space-between; gap: 1.5rem; align-items: flex-start; margin-bottom: 1.5rem; padding-bottom: 1.25rem; border-bottom: 1px solid var(--border); }
 .project-hd h2 { font-size: clamp(1.45rem, 2.6vw, 1.9rem); margin: 0.2rem 0 0.5rem; }
 .project-where { font-size: 0.88rem; color: var(--muted); }
+.project-desc { font-size: 0.95rem; line-height: 1.65; margin-top: 0.8rem; }
 .project-hd .logo-slot { width: 110px; height: 52px; }
 
 .question {
@@ -930,14 +931,15 @@ a.work:hover .work-cta i { transform: translateX(3px); }
 .connect .sec-intro { margin-bottom: 2.25rem; }
 .connect-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
 .connect-grid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 760px; }
+@media (max-width: 560px) { .connect-grid.two { grid-template-columns: minmax(0, 1fr); } }
 .connect-card {
-  display: flex; flex-direction: column; gap: 0.35rem; height: 100%;
-  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.4rem 1.4rem 1.3rem;
+  display: flex; align-items: center; gap: 0.9rem; height: 100%;
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem 1.2rem;
   color: var(--ink); box-shadow: var(--shadow); transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
 }
 .connect-card:hover { text-decoration: none; color: var(--ink); transform: translateY(-3px); box-shadow: var(--shadow-md); border-color: var(--accent-bd); }
 .connect-icon {
-  width: 48px; height: 48px; border-radius: 14px; margin-bottom: 0.6rem;
+  width: 48px; height: 48px; border-radius: 14px; flex: none;
   display: inline-flex; align-items: center; justify-content: center;
   background: var(--accent-lt); color: var(--accent); font-size: 1.15rem;
 }
@@ -945,8 +947,6 @@ a.work:hover .work-cta i { transform: translateX(3px); }
 .connect-icon.warm { background: var(--warm-lt); color: var(--warm); }
 .connect-icon.ink { background: var(--ink); color: #fff; }
 .connect-card strong { font-family: var(--serif); font-size: 1.15rem; }
-.connect-card span.sub { font-size: 0.82rem; color: var(--muted); word-break: break-word; }
-.connect-card .go { margin-top: auto; padding-top: 0.6rem; font-size: 0.8rem; font-weight: 600; color: var(--accent); }
 .connect-more { margin-top: 1.5rem; font-size: 0.9rem; color: var(--muted); }
 
 /* ============================================================
@@ -1187,74 +1187,24 @@ a.thought:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); tex
 /* ============================================================
    HOME — CURRENT RESEARCH FOCUS
    ============================================================ */
-/* Text on top, the project card below at full width, so its two figures have room to sit side by side. */
+/* Text on top, the project card below at full width. */
 .focus-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; }
-.focus-intro { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 2.5rem; align-items: end; }
-.focus-intro .eyebrow { grid-column: 1 / -1; justify-self: start; }
 .focus-statement { font-size: 0.95rem; line-height: 1.65; color: var(--text); margin-top: 0.6rem; max-width: 74ch; }
 .focus-statement em { font-style: normal; font-weight: 600; color: var(--accent); }
 .focus-fig { margin: 0; }
 .focus-art { width: 100%; height: auto; display: block; overflow: visible; }
-/* Narrow card: the figures stack, binding first (its antigen bleeds into the card's top-right corner). */
-.focus-art.fz { margin-top: 1.1rem; padding-top: 1.1rem; border-top: 1px dashed var(--accent-bd); }
-@media (max-width: 1199px) { .focus-card .focus-art { max-width: 600px; margin-left: auto; margin-right: auto; } }   /* stacked: don't outgrow the drawing */
-/* Wide card: side by side, antibody left, binding right. The order is visual only (DOM order stays binding,
-   antibody), so the antigen still bleeds into the card corner and never over the other figure. */
-@media (min-width: 1200px) {
-  .focus-card .focus-fig { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 2.5rem; align-items: center; }
-  .focus-card .focus-fig::before { content: ""; position: absolute; left: 50%; top: 1.4rem; bottom: 0.9rem; border-left: 1px dashed var(--accent-bd); }
-  .focus-art.fb { order: 2; }
-  .focus-art.fz { order: 1; margin-top: 0; padding-top: 0; border-top: 0; }
-}
 .focus-art text { font-family: var(--sans); }
 .focus-art .fa-lbl { font-size: 12px; font-weight: 700; letter-spacing: 0.12em; }
-.focus-art .fa-lbl.seq { fill: var(--s1); } .focus-art .fa-lbl.str { fill: var(--s3); } .focus-art .fa-lbl.bind { fill: var(--accent); } .focus-art .fa-lbl.ag { fill: var(--ink); }
+.focus-art .fa-lbl.seq { fill: var(--s1); } .focus-art .fa-lbl.str { fill: var(--s3); }
 .focus-art .fa-cap { font-size: 10.5px; fill: var(--muted); }
-.focus-art .fa-cap.ag { fill: var(--text); }
 .focus-art .fa-cap.part { font-weight: 600; }
 .focus-art .fa-tag { font-size: 11.5px; font-weight: 700; }
-.focus-art .fa-tag.fv { fill: #6a48c9; } .focus-art .fa-tag.par { fill: #14784f; } .focus-art .fa-tag.epi { fill: var(--ink); }
-.focus-art .fa-lead { fill: none; stroke-width: 1.5; stroke-dasharray: 3 3.5; stroke-linecap: round; }
-.focus-art .fa-lead.par { stroke: #1a9462; } .focus-art .fa-lead.epi { stroke: var(--ink); }
+.focus-art .fa-tag.fv { fill: #6a48c9; }
 
-/* figure 1 (binding): the Fv searches, locks onto the spike, and the antigen turns from red to green; one 5s loop */
-.focus-art .fb-ag .body { stroke-width: 2.2; }
-.focus-art .fb-ag .lat { fill: none; stroke-width: 1.2; opacity: 0.45; }
-.focus-art .fb-ag .stalk { fill: none; stroke-width: 7; stroke-linecap: round; }
-.focus-art .fb-ag .head { stroke-width: 1.6; }
-.focus-art .fb-ag.r .body, .focus-art .fb-ag.r .stalk { stroke: #d9573e; } .focus-art .fb-ag.r .lat { stroke: #e58a76; }
-.focus-art .fb-ag.r .head { fill: #f4a594; stroke: #c0392b; } .focus-art .fb-ag.r .cap { fill: #c0392b; }
-.focus-art .fb-ag.g .body, .focus-art .fb-ag.g .stalk { stroke: #1a9462; } .focus-art .fb-ag.g .lat { stroke: #5fbf93; }
-.focus-art .fb-ag.g .head { fill: #8ed3ae; stroke: #0f6e47; } .focus-art .fb-ag.g .cap { fill: #0f6e47; }
-.focus-art .fb-ag.g { animation: fbGreen 5s linear infinite; }
-.focus-art .fb-fv { animation: fbDock 5s ease-in-out infinite; }
-.focus-art .fb-follow { animation: fbFollow 5s ease-in-out infinite; }   /* label travels with the Fv but stays upright */
-.focus-art .fb-fv rect { stroke-width: 1.8; }
-.focus-art .fb-fv rect.vh { fill: #9cc0fb; stroke: #1b3f8f; } .focus-art .fb-fv rect.vl { fill: #fbd98f; stroke: #9a5b06; }
-.focus-art .fb-fv text { font-size: 13px; font-weight: 700; text-anchor: middle; dominant-baseline: central; }
-.focus-art .fb-fv text.vh { fill: #12306f; } .focus-art .fb-fv text.vl { fill: #45280a; }
-/* each CDR loop carries its own search angles (--a..--e) and its bound angle (--f) as inline custom properties */
-.focus-art .fb-loop { fill: none; stroke: #1a9462; stroke-width: 4.2; stroke-linecap: round; transform-box: fill-box; transform-origin: 50% 100%; transform: rotate(var(--f)); animation: fbFlex 5s ease-in-out infinite; }
-.focus-art .fb-loop.c3 { stroke: #0f6e47; }
-.focus-art .fb-ring { fill: none; stroke: #1a9462; stroke-width: 2.5; opacity: 0; transform-box: fill-box; transform-origin: center; animation: fbRing 5s ease-out infinite; }
-.focus-art .fb-st text { font-size: 11.5px; font-weight: 600; }
-.focus-art .fb-st.a circle { fill: #f59e0b; } .focus-art .fb-st.a text { fill: var(--muted); }
-.focus-art .fb-st.b circle { fill: #1a9462; } .focus-art .fb-st.b path { fill: none; stroke: #fff; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; } .focus-art .fb-st.b text { fill: #14784f; }
-.focus-art .fb-st.a { opacity: 0; animation: fbStA 5s linear infinite; }
-.focus-art .fb-st.b { animation: fbStB 5s linear infinite; }
-/* 0-54% approach and search, 54-92% bound (antigen greens from 60%), 92-100% release */
-@keyframes fbDock { 0%, 100% { transform: translate(-58px, 42px) rotate(-12deg); } 12% { transform: translate(-45px, 33px) rotate(10deg); } 24% { transform: translate(-32px, 23px) rotate(-8deg); } 36% { transform: translate(-19px, 14px) rotate(6deg); } 46% { transform: translate(-8px, 6px) rotate(-3deg); } 54%, 92% { transform: translate(0, 0) rotate(0deg); } }
-@keyframes fbFollow { 0%, 100% { transform: translate(-58px, 42px); } 12% { transform: translate(-45px, 33px); } 24% { transform: translate(-32px, 23px); } 36% { transform: translate(-19px, 14px); } 46% { transform: translate(-8px, 6px); } 54%, 92% { transform: translate(0, 0); } }
-@keyframes fbFlex { 0%, 100% { transform: rotate(var(--a)) scaleY(0.92); } 11% { transform: rotate(var(--b)) scaleY(1.1); } 22% { transform: rotate(var(--c)) scaleY(0.9); } 33% { transform: rotate(var(--d)) scaleY(1.08); } 44% { transform: rotate(var(--e)) scaleY(0.96); } 54%, 92% { transform: rotate(var(--f)) scaleY(1); } }
-@keyframes fbGreen { 0%, 60% { opacity: 0; } 86%, 95% { opacity: 1; } 100% { opacity: 0; } }
-@keyframes fbRing { 0%, 53% { opacity: 0; transform: scale(0.5); } 57% { opacity: 0.8; } 72%, 100% { opacity: 0; transform: scale(2.2); } }
-@keyframes fbStA { 0%, 50% { opacity: 1; } 56%, 96% { opacity: 0; } 100% { opacity: 1; } }
-@keyframes fbStB { 0%, 52% { opacity: 0; } 58%, 95% { opacity: 1; } 100% { opacity: 0; } }
-
-/* figure 2 (antibody): sequence panel = gene-segment bars over the FR / CDR regions they encode */
+/* sequence panel = gene-segment bars over the FR / CDR regions they encode */
 .focus-art .fa-panel .bg { fill: var(--surface); stroke: var(--accent-bd); stroke-width: 1.2; }
 .focus-art .fa-panel text { text-anchor: middle; dominant-baseline: central; }
-.focus-art .fa-panel text.fa-lbl, .focus-art .fa-panel text.fa-cap { text-anchor: start; dominant-baseline: auto; }
+.focus-art .fa-panel text.fa-lbl { text-anchor: start; dominant-baseline: auto; }
 .focus-art .fa-panel .chip { font-size: 11.5px; font-weight: 700; }
 .focus-art .fa-panel rect.chip.h { fill: #2563eb; } .focus-art .fa-panel text.chip.h { fill: #fff; }
 .focus-art .fa-panel rect.chip.l { fill: #f59e0b; } .focus-art .fa-panel text.chip.l { fill: #45280a; }
@@ -1286,8 +1236,6 @@ a.thought:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); tex
 /* Fv close-up: framework drawn as a rigid block of beta-strands, CDR loops sway on top of it */
 .focus-art .fz-zoom { fill: none; stroke: #7c5cd6; stroke-width: 1.2; stroke-dasharray: 3 3.5; stroke-linecap: round; }
 .focus-art .fz-box .bg { fill: var(--surface); stroke: #cdbff2; stroke-width: 1.2; }
-.focus-art .fz-cap { font-size: 11px; font-weight: 700; text-anchor: middle; }
-.focus-art .fz-cap.cdr { fill: #14784f; } .focus-art .fz-cap.fr { fill: var(--ink); } .focus-art .fz-cap.if { fill: #6a48c9; font-size: 10px; font-weight: 600; }
 .focus-art .fz-if { fill: none; stroke: #7c5cd6; stroke-width: 1.6; stroke-dasharray: 0.1 4.5; stroke-linecap: round; }
 .focus-art .fz-dom .blk { stroke-width: 1.6; }
 .focus-art .fz-dom.h .blk { fill: #dbe7fd; stroke: #1b3f8f; } .focus-art .fz-dom.l .blk { fill: #fdecc8; stroke: #9a5b06; }
@@ -1302,16 +1250,9 @@ a.thought:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); tex
 .focus-art .fz-loop.live { animation: fzFlex var(--t) ease-in-out var(--dl) infinite alternate; }
 /* Relative flexibility of the six CDR loops in the Fv close-up: --amp is how far a loop sways to each side
    (the faded copies mark the extremes). H3 is widest; keep each at or below about 20deg so neighbours
-   and labels stay clear. */
+   stay clear. */
 .focus-art .fz-h1 { --amp: 11deg; } .focus-art .fz-h2 { --amp: 13deg; } .focus-art .fz-h3 { --amp: 19deg; }
 .focus-art .fz-l1 { --amp: 11deg; } .focus-art .fz-l2 { --amp: 12deg; } .focus-art .fz-l3 { --amp: 14deg; }
-.focus-art .fz-name { font-size: 9.5px; font-weight: 700; fill: #14784f; text-anchor: middle; }
-.focus-art .fa-arrow { fill: none; stroke: var(--muted); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
-.focus-art .fa-arrow.thin { stroke-width: 2; }
-.focus-art .fa-goal text { font-size: 11.5px; font-weight: 700; fill: #fff; }
-.focus-art .fa-goal rect { fill: var(--accent); }
-.focus-art .fa-goal .wand { fill: none; stroke: #fff; stroke-width: 3; stroke-linecap: round; }
-.focus-art .fa-goal .star { fill: #fde68a; transform-box: fill-box; transform-origin: center; animation: twinkle 2.4s ease-in-out infinite; }
 @keyframes faDash { to { stroke-dashoffset: -40; } }
 @keyframes fzFlex { from { transform: rotate(calc(var(--amp) * -1)); } to { transform: rotate(var(--amp)); } }
 
@@ -1455,7 +1396,6 @@ a.thought-feature:hover .work-cta i { transform: translateX(3px); }
 
 @media (max-width: 900px) {
   .focus-grid { gap: 1.75rem; }
-  .focus-intro { grid-template-columns: minmax(0, 1fr); row-gap: 1.4rem; }
   .work.wide.feature { grid-template-columns: 1fr; }
   .work.wide.feature .proj-viz { min-height: 0; }
   .work.wide.feature .work-body { padding: 1.5rem 1.6rem 1.7rem; }
@@ -1498,6 +1438,7 @@ a.thought-feature:hover .work-cta i { transform: translateX(3px); }
 .cbtn:hover { text-decoration: none; color: var(--accent); border-color: var(--accent-bd); transform: translateY(-2px); }
 .cbtn i { font-size: 1rem; color: var(--accent); }
 .cbtn .fa-envelope { color: #ea4335; }
+.cbtn .fa-x-twitter { color: #000; }
 .cbtn .fa-linkedin-in { color: #0a66c2; }
 .cbtn .fa-google-scholar { color: #4285f4; }
 
@@ -1532,19 +1473,18 @@ sup.cite a:hover { text-decoration: underline; }
 .tf-pipe li.mine::after { content: "my work"; margin-left: auto; font-size: 0.62rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--c); }
 
 
-/* Home: current project box (animation above, one-line summary below) */
-.focus-card { display: block; padding: 0; overflow: hidden; color: var(--text); transition: transform 0.2s, box-shadow 0.2s; }
+/* Home: current project box (figure left, "Learn more" arrow right; the whole card links to Research) */
+.focus-card { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 2.5rem; padding: 1.6rem 2.5rem 1.6rem 1.6rem; color: var(--text); background: linear-gradient(180deg, var(--accent-lt), var(--surface)); transition: transform 0.2s, box-shadow 0.2s; }
 a.focus-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); text-decoration: none; color: var(--text); }
-.focus-card .focus-fig { padding: 1.4rem 1.4rem 0.6rem; background: linear-gradient(180deg, var(--accent-lt), var(--surface)); }
-.fc-body { padding: 1rem 1.4rem 1.3rem; border-top: 1px solid var(--border); }
-.fc-top { display: flex; align-items: center; gap: 0.7rem; margin-bottom: 0.6rem; }
-.fc-top .pill { margin: 0; }
-.fc-org { display: inline-flex; align-items: center; gap: 0.45rem; font-size: 0.82rem; font-weight: 600; color: var(--ink); }
-.fc-org img { height: 26px; width: auto; }
-.fc-go { margin-left: auto; color: var(--accent); transition: transform 0.2s; }
-a.focus-card:hover .fc-go { transform: translateX(3px); }
-.fc-body p { font-size: 0.98rem; line-height: 1.6; margin: 0; }
-@media (prefers-reduced-motion: reduce) { .focus-card, .fc-go { transition: none; } }
+.focus-card .focus-art { max-width: 640px; margin: 0 auto; }
+.fc-more { display: inline-flex; align-items: center; gap: 0.8rem; font-size: 0.95rem; font-weight: 600; color: var(--accent); white-space: nowrap; }
+.fc-more i { display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 1.1rem; transition: transform 0.2s; }
+a.focus-card:hover .fc-more i { transform: translateX(4px); }
+@media (max-width: 800px) {
+  .focus-card { grid-template-columns: minmax(0, 1fr); gap: 0.9rem; padding: 1.1rem; }
+  .fc-more { justify-self: end; }
+}
+@media (prefers-reduced-motion: reduce) { .focus-card, .fc-more i { transition: none; } }
 
 /* About page (notes.html): publications and awards beside the photo */
 .shelf-hero h1 { margin-bottom: 1.5rem; }
