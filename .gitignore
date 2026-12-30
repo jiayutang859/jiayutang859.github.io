@@ -22,3 +22,6 @@ studio/chef_time/
 
 # Book PDFs — personal reading copies, never publish
 assets/books/
+
+# Private workspace. Keep the legacy paths below protected as well.
+/local/

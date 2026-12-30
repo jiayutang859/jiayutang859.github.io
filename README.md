@@ -5,11 +5,20 @@ Selected Work · My Research Philosophy · Contact); About carries the short bio
 the four-stage trajectory, and the closing statement of the research mindset.
 All diagrams are inline SVG animated with CSS and respect `prefers-reduced-motion`. Plain HTML, CSS, and
 JavaScript with no build step, served by GitHub Pages from the `main` branch.
-The positioning and page-by-page rationale are in `WEBSITE_REDESIGN_PLAN.md`.
+The positioning and page-by-page rationale are in `_docs/WEBSITE_REDESIGN_PLAN.md`.
 
 Live at <https://jiayutang859.github.io>.
 
 ---
+
+## Directory guide
+
+- Keep the public pages, PDF downloads, favicon, search engine files and Google verification file at the root to preserve their URLs.
+- `assets/` contains shared website files. Portraits live in `images/`, and `notes/` holds Collections scripts and media.
+- `notes/` contains individual articles and their template. The About page is `notes.html`.
+- `studio/` is the photography site with its own assets and tools.
+- `_docs/` contains the website design plan.
+- `local/` is ignored by Git. It holds CV sources in `Local_Agents/`, application materials in `application-uf-cbs/`, personal PDFs in `books/` and the original graduation photo. Keep private files out of commits and deployment uploads.
 
 ## Pages
 
@@ -25,11 +34,11 @@ Live at <https://jiayutang859.github.io>.
 
 | File | Purpose |
 |------|---------|
-| `style.css` | All styles. Colours and fonts are CSS variables at the top (`--accent`, `--warm`, `--paper`, …) |
-| `script.js` | Mobile menu, scroll reveal, back-to-top, the 3D antibody inside any `.mol-panel`, and redirects from old single-page links (`/#publications` → the CV PDF) |
+| `assets/style.css` | All styles. Colours and fonts are CSS variables at the top (`--accent`, `--warm`, `--paper`, …) |
+| `assets/script.js` | Mobile menu, scroll reveal, back-to-top, the 3D antibody inside any `.mol-panel`, and redirects from old single-page links (`/#publications` → the CV PDF) |
 | `Resume_Jiayu_Tang.pdf` / `CV_Jiayu_Tang.pdf` | Downloadable resume and full CV |
-| `headshot.jpg` | Portrait (Home hero, social previews) |
-| `assets/graduation-ms.jpg` | Graduation portrait (About page); the full-resolution `Graduation_MS.JPG` is gitignored |
+| `assets/images/headshot.jpg` | Portrait (Home hero, social previews) |
+| `assets/images/graduation-ms.jpg` | Graduation portrait (About page); the full-resolution `local/Graduation_MS.JPG` is gitignored |
 | `assets/logos/` | Institution, journal, and tool logos (Wikimedia Commons, Simple Icons, official sites) |
 | `assets/data/1hzh-backbone.pdb` | Backbone-only human IgG1 structure (PDB 1HZH) rendered with 3Dmol.js |
 | `assets/notes/collections.js` | Content for the Collections page: `thoughts[]`, `longer[]`, `photos[]`, `chef[]`. Edit this to add items |
@@ -38,7 +47,7 @@ Live at <https://jiayutang859.github.io>.
 | `assets/notes/books/`, `films/`, `photos/` | Book covers and posters (identification use; rights stay with publishers and studios) and web-sized copies of selected studio photographs |
 
 The header and footer are repeated in every page. If you change the navigation,
-change it in all six pages (and `notes/_template.html`). The photography site is
+change it in the four root pages and `notes/*.html` (including the template). The photography site is
 linked from the footer and the About page, not the main nav.
 
 ---
@@ -62,10 +71,10 @@ Everything on Collections comes from `assets/notes/collections.js`:
 ## Previewing locally
 
 ```bash
-python3 -m http.server 8767
+python3 -m http.server 8767 --bind 127.0.0.1
 ```
 
-Then open <http://localhost:8767>. Opening the files directly (`file://`) mostly
+Open <http://127.0.0.1:8767>. Keep the server bound to loopback because it also serves Git-ignored files. Opening the files directly (`file://`) mostly
 works, but the 3D antibody needs a local server to load its structure file.
 
 ## Visitor counts
@@ -74,13 +83,13 @@ Every page loads a small [GoatCounter](https://www.goatcounter.com) script just
 before `</body>`. It sets no cookies and stores no personal data, so the site needs
 no consent banner. The dashboard is at <https://jaspertang859.goatcounter.com>;
 localhost visits are not counted. To remove analytics, delete the
-`data-goatcounter` script block from all ten HTML files.
+`data-goatcounter` script block from the pages and templates that include it.
 
 ## Search engines
 
 Every page carries `<meta name="robots" content="index, follow">`, so the site is
 public and indexable. To hide it again, change that tag to `noindex, nofollow`
-in all six pages (and `notes/_template.html`).
+in the four root pages and `notes/*.html` (including the template).
 
 ## Deploying
 
