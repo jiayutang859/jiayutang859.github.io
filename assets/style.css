@@ -306,9 +306,6 @@ a.card:hover { text-decoration: none; transform: translateY(-3px); box-shadow: v
 @keyframes breathe { 0%, 100% { transform: scale(0.94); opacity: 0.8; } 50% { transform: scale(1.04); opacity: 1; } }
 .mol-viewer { position: absolute; inset: 0; }
 .mol-viewer canvas { outline: none; }
-.swatch { display: inline-block; width: 10px; height: 10px; border-radius: 3px; }
-.swatch-heavy { background: #2563eb; }
-.swatch-light { background: var(--amber); }
 .mol-panel.failed .mol-viewer, .mol-panel.failed .mol-glow { display: none; }
 .mol-panel.failed::before { content: '3D view unavailable'; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 0.85rem; color: var(--muted); }
 
@@ -691,7 +688,6 @@ a.work:hover .work-cta i { transform: translateX(3px); }
   background: rgba(255, 255, 255, 0.88); border: 1px solid var(--border); border-radius: 999px; padding: 0.25rem 0.7rem;
   backdrop-filter: blur(6px);
 }
-.viz-tag .swatch { margin-right: 0.3rem; vertical-align: -1px; }
 .work-body { padding: 1.5rem 1.6rem 1.7rem; display: flex; flex-direction: column; gap: 0.75rem; flex: 1; }
 .work .pc-top { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; min-height: 36px; }
 .work .pc-top img { height: 32px; width: auto; max-width: 120px; object-fit: contain; }
@@ -1522,9 +1518,6 @@ a.focus-card:hover .fc-more i { transform: translateX(4px); }
 .fv-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem 1.25rem; margin-top: 0.75rem; font-size: 0.82rem; color: var(--muted); }
 .fv-legend span { display: inline-flex; align-items: center; gap: 0.4rem; }
 .fv-legend .mol-src a { color: inherit; text-decoration: underline; text-decoration-color: var(--border); text-underline-offset: 3px; }
-.fv-legend .mol-note { display: block; flex-basis: 100%; text-align: center; }   /* a sentence with an inline link: must not be a flex row */
-.swatch-cdr { background: #c3c9d4; }
-.swatch-antigen { background: #e0705a; }
 @media (max-width: 600px) { .fv-panel { height: 260px; } }
 /* Current project card: text left, rotating Fv right */
 .project-split { display: grid; grid-template-columns: minmax(0, 1fr) var(--fig-w); gap: 2rem; align-items: center; }
