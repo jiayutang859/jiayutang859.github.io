@@ -48,9 +48,9 @@ window.MILESTONES = [
   { date: "2024.10.16", place: "University of Nebraska-Lincoln", icon: "award",
     text: "Jiayu received the Mary and Charles C. Cooper / Emma I. Sharpless Fellowship!",
     photo: { src: "assets/images/milestones/2024-10-16-fellowship-certificate.jpg", alt: "Certificate of Award for the Mary and Charles C. Cooper / Emma I. Sharpless Fellowship" } },
-  { date: "2024.6", place: "University of Nebraska-Lincoln and Northwest A&F University", icon: "education",
+  { date: "2024.5.18", place: "University of Nebraska-Lincoln and Northwest A&F University", icon: "education",
     text: "Jiayu completed his dual bachelor's degrees in food science!",
-    photo: { src: "assets/images/milestones/2024-06-undergraduate-graduation.jpg", alt: "Jiayu Tang in cap and gown at commencement in Memorial Stadium" } },
+    photo: { src: "assets/images/milestones/2024-05-18-undergraduate-graduation.jpg", alt: "Jiayu Tang in cap and gown at commencement in Memorial Stadium" } },
   { date: "2024.3.18", place: "University of Nebraska-Lincoln", icon: "funding",
     text: "Jiayu received Graduate Research Assistantship for his Master's!" },
 
