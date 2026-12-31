@@ -15,7 +15,7 @@ Live at <https://jiayutang859.github.io>.
 
 - Keep the public pages, PDF downloads, favicon, search engine files and Google verification file at the root to preserve their URLs.
 - `assets/` contains shared website files. Portraits live in `images/`, and `notes/` holds Collections scripts and media.
-- `notes/` contains individual articles and their template. The About page is `notes.html`.
+- `notes/` contains individual articles and their template. The Milestones page is `notes.html`.
 - `studio/` is the photography site with its own assets and tools.
 - `_docs/` contains the website design plan.
 - `local/` is ignored by Git. It holds CV sources in `Local_Agents/`, application materials in `application-uf-cbs/`, personal PDFs in `books/` and the original graduation photo. Keep private files out of commits and deployment uploads.
@@ -26,7 +26,7 @@ Live at <https://jiayutang859.github.io>.
 |------|---------|
 | `index.html` | Home: hero with portrait (Now · Path), Current Research Focus card, contact section |
 | `research.html` | Research interest, current research (two cards with rotating structures, PDB 5I19 and 5CJQ), previous M.Sc. projects (trial and systematic review, with registry links), contact section |
-| `notes.html` | About (nav label "About"; the URL stays notes.html): publications beside the M.S. graduation photo, then awards and funding |
+| `notes.html` | Milestones (the URL stays notes.html): a curved timeline by year, newest first. Content is in `assets/milestones-data.js` |
 | `collections.html` | Collections: three rotating panels (Thoughts, Photography, Chef time) on a khaki page; clicking a panel opens its full set below. Rendered from `assets/notes/collections.js` |
 | `studio/` | Photography site (separate design, see `studio/README.md`) |
 
@@ -38,8 +38,9 @@ Live at <https://jiayutang859.github.io>.
 | `assets/script.js` | Mobile menu, scroll reveal, back-to-top, the 3D antibody inside any `.mol-panel`, and redirects from old single-page links (`/#publications` → the CV PDF) |
 | `Resume_Jiayu_Tang.pdf` / `CV_Jiayu_Tang.pdf` | Downloadable resume and full CV |
 | `assets/images/headshot.jpg` | Portrait (Home hero, social previews) |
-| `assets/images/graduation-ms.jpg` | Graduation portrait (About page); the full-resolution `local/Graduation_MS.JPG` is gitignored |
+| `assets/images/graduation-ms.jpg` | Graduation portrait (Milestones page, 2026); the full-resolution `local/Graduation_MS.JPG` is gitignored |
 | `assets/logos/` | Institution, journal, and tool logos (Wikimedia Commons, Simple Icons, official sites) |
+| `assets/milestones-data.js` / `assets/milestones.js` | Timeline entries for the Milestones page / the script that lays them out and draws the curve |
 | `assets/data/1hzh-backbone.pdb` | Backbone-only human IgG1 structure (PDB 1HZH) rendered with 3Dmol.js |
 | `assets/notes/collections.js` | Content for the Collections page: `thoughts[]`, `longer[]`, `photos[]`, `chef[]`. Edit this to add items |
 | `assets/notes/notes.js` | Renders the collections into `collections.html` (rotating panels, note cards, picture grids, lightbox) |
@@ -51,6 +52,13 @@ change it in the four root pages and `notes/*.html` (including the template). Th
 linked from the footer and the About page, not the main nav.
 
 ---
+
+## Adding to the Milestones page
+
+Edit `assets/milestones-data.js`; the comment at its top lists every field. Copy one
+`{ type: ..., title: ... },` line into its year, or copy a whole year block for a new year.
+The line and the layout adjust by themselves. Entries with `draft: true` are placeholders:
+they show in a local preview but never on the live site.
 
 ## Adding to the Collections page
 
