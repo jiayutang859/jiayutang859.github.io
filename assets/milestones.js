@@ -1,8 +1,8 @@
 /* ============================================================
    Milestones: renders assets/milestones-data.js into notes.html
-   Wide screens: one road bends right, then left, with one year inside each bend.
-   Narrow screens: the road runs down the left with a gentle wave.
-   A dashed line links every event box to its point on the road.
+   Each year folds open and shut. Years hang from alternate sides, and a dashed
+   thread laces from one year to the next; an open year gets a short rail with
+   a dashed link to each of its event boxes.
    ============================================================ */
 (function milestones() {
   const root = document.getElementById('milestones');
@@ -14,6 +14,7 @@
     award: 'fa-trophy', funding: 'fa-seedling', service: 'fa-handshake-angle', publication: 'fa-file-lines',
   };
   const preview = location.hostname !== 'jiayutang859.github.io';
+  const openCount = window.MILESTONES_OPEN == null ? 2 : window.MILESTONES_OPEN;
 
   const el = (tag, cls, text) => {
     const n = document.createElement(tag);
@@ -26,12 +27,16 @@
     Object.entries(attrs).forEach(([k, v]) => n.setAttribute(k, v));
     return n;
   };
+  const faIcon = name => {
+    const i = el('i', `fas ${ICONS[name] || 'fa-star'}`);
+    i.setAttribute('aria-hidden', 'true');
+    return i;
+  };
 
   function box(ev) {
     const li = el('li', 'ms-box');
     const icon = el('span', 'ms-icon');
-    icon.setAttribute('aria-hidden', 'true');
-    icon.append(el('i', `fas ${ICONS[ev.icon] || 'fa-star'}`));
+    icon.append(faIcon(ev.icon));
     const body = el('div', 'ms-body');
     const meta = el('p', 'ms-meta');
     meta.append(el('span', 'ms-date', ev.date), ' ', el('span', 'ms-place', ev.place));
@@ -41,6 +46,7 @@
       const img = el('img', 'ms-photo');
       img.src = ev.photo.src;
       img.alt = ev.photo.alt || '';
+      img.addEventListener('load', () => draw());
       li.append(img);
     } else if (ev.photo && preview) li.append(el('span', 'ms-photo ms-photo-slot', 'Photo'));
     return li;
@@ -54,21 +60,49 @@
     if (!byYear.has(y)) byYear.set(y, []);
     byYear.get(y).push(ev);
   });
-  byYear.forEach((events, y) => {
+
+  const years = [];
+  function setOpen(sec, open) {
+    sec.classList.toggle('open', open);
+    sec.querySelector('.ms-list').hidden = !open;
+    sec.querySelector('.ms-toggle').setAttribute('aria-expanded', String(open));
+  }
+
+  [...byYear].forEach(([y, events], i) => {
     const sec = el('section', 'ms-year');
     sec.id = `y${y}`;
-    const h = el('h2', '', y);
-    h.id = `h${y}`;
-    sec.setAttribute('aria-labelledby', h.id);
+    const h = el('h2');
+    const btn = el('button', 'ms-toggle');
+    btn.type = 'button';
+    btn.setAttribute('aria-controls', `l${y}`);
+    const peek = el('span', 'ms-peek');
+    peek.append(...events.map(ev => faIcon(ev.icon)));
+    const chev = el('i', 'fas fa-chevron-down ms-chev');
+    chev.setAttribute('aria-hidden', 'true');
+    btn.append(el('span', 'ms-node'), el('span', 'ms-yr', y), chev, peek);
+    h.append(btn);
     const ul = el('ul', 'ms-list');
+    ul.id = `l${y}`;
     ul.append(...events.map(box));
     sec.append(h, ul);
     root.append(sec);
+    years.push(sec);
+    setOpen(sec, i < openCount || location.hash === `#y${y}`);
+    btn.addEventListener('click', () => { setOpen(sec, !sec.classList.contains('open')); syncAll(); draw(); });
   });
+
+  // One control for everything, beside the page title
+  const all = el('button', 'ms-all');
+  all.type = 'button';
+  const allOpen = () => years.every(s => s.classList.contains('open'));
+  function syncAll() { all.textContent = allOpen() ? 'Collapse all' : 'Expand all'; }
+  all.addEventListener('click', () => { const open = !allOpen(); years.forEach(s => setOpen(s, open)); syncAll(); draw(); });
+  const head = document.querySelector('.ms-head');
+  if (head) head.append(all);
+  syncAll();
 
   const svg = svgEl('svg', { class: 'ms-map', 'aria-hidden': 'true' });
   root.prepend(svg);
-  const years = [...root.querySelectorAll('.ms-year')];
 
   function draw() {
     const W = root.clientWidth, H = root.clientHeight;
@@ -76,47 +110,40 @@
     const o = root.getBoundingClientRect();
     const rel = n => { const r = n.getBoundingClientRect(); return { l: r.left - o.left, r: r.right - o.left, t: r.top - o.top, b: r.bottom - o.top }; };
     const wide = window.matchMedia('(min-width: 701px)').matches;
-    const secs = years.map(rel);
-    let d, roadX;                       // roadX(year index, y) = centre of the road at that height
 
-    if (wide) {
-      const rx = W >= 850 ? 170 : 110, inset = W >= 850 ? 70 : 50;
-      const cross = i => (secs[i - 1].b + secs[i].t) / 2;     // height where the road crosses between years
-      const bends = secs.map((s, i) => {
-        const side = i % 2 ? -1 : 1;
-        const top = i ? cross(i) : s.t - 10;
-        const bot = i < secs.length - 1 ? cross(i + 1) : s.b + 50;
-        const ry = Math.min((bot - top) / 2, 210);
-        const X = side > 0 ? W - inset : inset;
-        return { side, top, bot, ry, X, x0: X - side * rx };
+    let thread = '';
+    const rails = [], links = [], dots = [];
+    years.forEach((sec, i) => {
+      const n = rel(sec.querySelector('.ms-node')), head = rel(sec.querySelector('h2'));
+      const x = (n.l + n.r) / 2, y0 = (n.t + n.b) / 2;
+      const boxes = sec.classList.contains('open') ? [...sec.querySelectorAll('.ms-box')].map(rel) : [];
+      const y1 = (boxes.length ? boxes[boxes.length - 1].b : head.b) + 12;      // where this year hands over to the next
+      const out = wide ? (x > W / 2 ? 1 : -1) : (i % 2 ? 1 : -1);
+      const bow = boxes.length ? Math.min(wide ? 16 : 7, (y1 - y0) * 0.06) : 0;
+      const railX = y => x + out * bow * Math.sin(Math.PI * (y - y0) / (y1 - y0)) ** 2;   // bows out, upright at both ends
+
+      // arrive from the previous year: a flat S across the page, then straight down into the node
+      if (i) {
+        const [px, py] = thread.prev, top = head.t - 12, k = (top - py) * 0.85;
+        thread.d += ` C${px} ${py + k} ${x} ${top - k} ${x} ${top} L${x} ${y0}`;
+      } else thread = { d: `M${x} ${y0}` };
+
+      let rail = `M${x} ${y0}`;
+      for (let y = y0 + 6; y < y1; y += 6) rail += ` L${railX(y).toFixed(1)} ${y.toFixed(1)}`;
+      rail += ` L${x} ${y1}`;
+      thread.d += rail.slice(rail.indexOf(' L'));
+      thread.prev = [x, y1];
+      if (boxes.length) rails.push(svgEl('path', { class: 'ms-road', d: rail }));
+
+      boxes.forEach(b => {
+        const y = (b.t + b.b) / 2, rx = railX(y), from = rx > b.r ? b.r : b.l;
+        links.push(svgEl('path', { class: 'ms-link', d: `M${from} ${y} L${rx} ${y}` }));
+        dots.push(svgEl('circle', { class: 'ms-dot', cx: rx, cy: y, r: wide ? 5.5 : 4.5 }));
       });
-      d = `M${W * 0.45} ${bends[0].top}`;
-      bends.forEach(b => {
-        const sweep = b.side > 0 ? 1 : 0;
-        d += ` L${b.x0} ${b.top} A${rx} ${b.ry} 0 0 ${sweep} ${b.X} ${b.top + b.ry} L${b.X} ${b.bot - b.ry} A${rx} ${b.ry} 0 0 ${sweep} ${b.x0} ${b.bot}`;
-      });
-      d += ` L${W * 0.5} ${bends[bends.length - 1].bot}`;
-      roadX = (i, y) => {
-        const b = bends[i];
-        const dy = y < b.top + b.ry ? b.top + b.ry - y : Math.max(0, y - (b.bot - b.ry));
-        return b.x0 + b.side * rx * Math.sqrt(Math.max(0, 1 - (dy / b.ry) ** 2));
-      };
-    } else {
-      roadX = (i, y) => 20 + 8 * Math.sin(y / 110);
-      d = `M${roadX(0, 36)} 36`;
-      for (let y = 40; y <= H; y += 10) d += ` L${roadX(0, y).toFixed(1)} ${y}`;
-    }
+    });
 
     svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
-    const links = [], dots = [];
-    years.forEach((sec, i) => sec.querySelectorAll('.ms-box').forEach(n => {
-      const b = rel(n), mid = (b.t + b.b) / 2;
-      const y = wide ? mid - 16 : mid, x = roadX(i, y);
-      const from = x > b.r ? b.r : b.l, half = (from + x) / 2;
-      links.push(svgEl('path', { class: 'ms-link', d: `M${from} ${mid} C${half} ${mid} ${half} ${y} ${x} ${y}` }));
-      dots.push(svgEl('circle', { class: 'ms-dot', cx: x, cy: y, r: wide ? 11 : 7 }));
-    }));
-    svg.replaceChildren(svgEl('path', { class: 'ms-road', d }), svgEl('path', { class: 'ms-dash', d }), ...links, ...dots);
+    svg.replaceChildren(...rails, svgEl('path', { class: 'ms-dash', d: thread.d }), ...links, ...dots);
   }
 
   draw();

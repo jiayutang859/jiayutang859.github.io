@@ -14,7 +14,10 @@
           With src: "" a "photo" slot shows in local preview, never on the live site.
 
    Publications here are first or co-first author only; the rest stay in the CV.
+
+   MILESTONES_OPEN: how many of the newest years start unfolded (the rest open on click).
    ============================================================ */
+window.MILESTONES_OPEN = 2;
 window.MILESTONES = [
   { date: "2027.1", place: "University of Florida", icon: "education",
     text: "Jiayu starts his Ph.D. in Comparative Biomedical Sciences with a Graduate Research Assistantship!" },
