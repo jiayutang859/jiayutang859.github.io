@@ -25,8 +25,8 @@ Live at <https://jiayutang859.github.io>.
 | File | Purpose |
 |------|---------|
 | `index.html` | Home: hero with portrait (Now · Path), Current Research Focus card, contact section |
-| `research.html` | Research path (three-field timeline + a competence paragraph), current research (with a rotating IGHV3-23/IGKV1-39 germline Fv, PDB 5I19), previous M.Sc. projects (trial and systematic review, with registry links), contact section |
-| `notes.html` | About (nav label "About"; the URL stays notes.html): research interest, publications, awards, and funding beside the M.S. graduation photo |
+| `research.html` | Research interest, current research (two cards with rotating structures, PDB 5I19 and 5CJQ), previous M.Sc. projects (trial and systematic review, with registry links), contact section |
+| `notes.html` | About (nav label "About"; the URL stays notes.html): publications beside the M.S. graduation photo, then awards and funding |
 | `collections.html` | Collections: three rotating panels (Thoughts, Photography, Chef time) on a khaki page; clicking a panel opens its full set below. Rendered from `assets/notes/collections.js` |
 | `studio/` | Photography site (separate design, see `studio/README.md`) |
 
