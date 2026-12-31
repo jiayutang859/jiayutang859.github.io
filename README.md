@@ -38,6 +38,7 @@ Live at <https://jiayutang859.github.io>.
 | `assets/script.js` | Mobile menu, scroll reveal, back-to-top, the 3D antibody inside any `.mol-panel`, and redirects from old single-page links (`/#publications` → the CV PDF) |
 | `Resume_Jiayu_Tang.pdf` / `CV_Jiayu_Tang.pdf` | Downloadable resume and full CV |
 | `assets/images/headshot.jpg` | Portrait (Home hero, social previews) |
+| `assets/images/milestones/` | Pictures for Milestones events, each 720 x 540 (4:3). Certificates and paper first pages are cropped JPGs; the original PDFs are not published |
 | `assets/images/graduation-ms.jpg` | Graduation portrait (Milestones page, 2026); the full-resolution `local/Graduation_MS.JPG` is gitignored |
 | `assets/logos/` | Institution, journal, and tool logos (Wikimedia Commons, Simple Icons, official sites) |
 | `assets/milestones-data.js` / `assets/milestones.js` | Timeline entries for the Milestones page / the script that lays them out and draws the curve |

@@ -422,7 +422,7 @@ a.card:hover { text-decoration: none; transform: translateY(-3px); box-shadow: v
 .ms-text { margin-top: 0.1rem; font-size: 0.95rem; line-height: 1.5; color: var(--ink); }
 .ms-text a, .news-text a { color: inherit; text-decoration: underline; text-decoration-color: var(--leaf, var(--accent-bd)); text-underline-offset: 3px; }
 .ms-text a:hover, .news-text a:hover { color: #2f7d4a; }
-.ms-photo { flex: none; width: 84px; height: 105px; object-fit: cover; object-position: top center; border-radius: 10px; }
+.ms-photo { flex: none; width: 140px; height: 105px; object-fit: cover; object-position: center 12%; border-radius: 10px; outline: 1px solid rgba(29, 74, 51, 0.1); outline-offset: -1px; }
 .ms-photo-slot { display: flex; align-items: center; justify-content: center; background: #e4f1e8; color: var(--muted); font-size: 0.8rem; }
 @media (max-width: 1080px) { .ms-year { width: 90%; } }
 @media (max-width: 700px) {
