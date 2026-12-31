@@ -24,7 +24,7 @@ Live at <https://jiayutang859.github.io>.
 
 | File | Purpose |
 |------|---------|
-| `index.html` | Home: hero with portrait (Now · Path), Current Research Focus card, contact section |
+| `index.html` | Home: hero with portrait (Now · Path), Current Research Focus card, News (newest five milestones), contact section |
 | `research.html` | Research interest, current research (two cards with rotating structures, PDB 5I19 and 5CJQ), previous M.Sc. projects (trial and systematic review, with registry links), contact section |
 | `notes.html` | Milestones (the URL stays notes.html): a curved timeline by year, newest first. Content is in `assets/milestones-data.js` |
 | `collections.html` | Collections: three rotating panels (Thoughts, Photography, Chef time) on a khaki page; clicking a panel opens its full set below. Rendered from `assets/notes/collections.js` |
@@ -57,7 +57,9 @@ linked from the footer and the About page, not the main nav.
 
 Edit `assets/milestones-data.js`; the comment at its top lists every field. Copy one
 `{ date: ..., place: ..., text: ... },` entry anywhere in the list and change it. Events are
-sorted and grouped by year automatically, and the road redraws itself.
+sorted and grouped automatically, and the thread redraws itself. The newest five also
+appear in the News list on Home. `MILESTONES_OPEN` and `MILESTONES_GROUPS` at the top of the
+file set how many groups start unfolded and which years share one group.
 
 ## Adding to the Collections page
 

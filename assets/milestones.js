@@ -1,16 +1,18 @@
 /* ============================================================
-   Milestones: renders assets/milestones-data.js into notes.html
+   Milestones: renders assets/milestones-data.js into notes.html,
+   and its newest five events into the News list on Home
    Each year folds open and shut. Years hang from alternate sides, and a dashed
    thread laces from one year to the next; an open year gets a short rail with
    a dashed link to each of its event boxes.
    ============================================================ */
 (function milestones() {
   const root = document.getElementById('milestones');
-  if (!root || !window.MILESTONES) return;
+  const news = document.getElementById('newsList');
+  if ((!root && !news) || !window.MILESTONES) return;
 
   const ICONS = {
     education: 'fa-graduation-cap', defense: 'fa-user-graduate', research: 'fa-flask',
-    teaching: 'fa-chalkboard-user', talk: 'fa-microphone', poster: 'fa-person-chalkboard',
+    teaching: 'fa-chalkboard-user', talk: 'fa-microphone', poster: 'fa-person-chalkboard', work: 'fa-briefcase',
     award: 'fa-trophy', funding: 'fa-seedling', service: 'fa-handshake-angle', publication: 'fa-file-lines',
   };
   const preview = location.hostname !== 'jiayutang859.github.io';
@@ -33,14 +35,44 @@
     return i;
   };
 
+  // The sentence of an event; a link when the event has one
+  function sentence(ev, cls) {
+    const p = el('p', cls);
+    if (!ev.link) { p.textContent = ev.text; return p; }
+    const a = el('a', '', ev.text);
+    a.href = ev.link;
+    if (/^https?:/.test(ev.link)) { a.target = '_blank'; a.rel = 'noopener'; }
+    p.append(a);
+    return p;
+  }
+
+  // Newest first; an event with only a year goes after the dated ones of that year
+  const key = d => { const [y, m = 0, day = 0] = d.split('.').map(Number); return y * 10000 + m * 100 + day; };
+  const events = [...window.MILESTONES].sort((a, b) => key(b.date) - key(a.date));
+
+  // --- Home: the newest five ---
+  if (news) {
+    news.append(...events.slice(0, 5).map(ev => {
+      const li = el('li');
+      const icon = el('span', 'news-icon');
+      icon.append(faIcon(ev.icon));
+      const body = sentence(ev, 'news-text');
+      if (ev.place) body.append(' ', el('span', 'news-place', ev.place));
+      li.append(el('span', 'news-date', ev.date), icon, body);
+      return li;
+    }));
+  }
+  if (!root) return;
+
   function box(ev) {
     const li = el('li', 'ms-box');
     const icon = el('span', 'ms-icon');
     icon.append(faIcon(ev.icon));
     const body = el('div', 'ms-body');
     const meta = el('p', 'ms-meta');
-    meta.append(el('span', 'ms-date', ev.date), ' ', el('span', 'ms-place', ev.place));
-    body.append(meta, el('p', 'ms-text', ev.text));
+    meta.append(el('span', 'ms-date', ev.date));
+    if (ev.place) meta.append(' ', el('span', 'ms-place', ev.place));
+    body.append(meta, sentence(ev, 'ms-text'));
     li.append(icon, body);
     if (ev.photo && ev.photo.src) {
       const img = el('img', 'ms-photo');
@@ -52,14 +84,19 @@
     return li;
   }
 
-  // Newest first; an event with only a year goes after the dated ones of that year
-  const key = d => { const [y, m = 0, day = 0] = d.split('.').map(Number); return y * 10000 + m * 100 + day; };
+  // Group by year, or by a run of years listed in MILESTONES_GROUPS
+  const groupOf = y => {
+    const g = (window.MILESTONES_GROUPS || []).find(g => y >= g.from && y <= g.to);
+    return g ? { id: `${g.from}-${g.to}`, label: `${g.from}\u2013${g.to}` } : { id: String(y), label: String(y) };
+  };
   const byYear = new Map();
-  [...window.MILESTONES].sort((a, b) => key(b.date) - key(a.date)).forEach(ev => {
-    const y = ev.date.split('.')[0];
-    if (!byYear.has(y)) byYear.set(y, []);
-    byYear.get(y).push(ev);
+  events.forEach(ev => {
+    const g = groupOf(Number(ev.date.split('.')[0]));
+    if (!byYear.has(g.id)) byYear.set(g.id, { label: g.label, events: [] });
+    byYear.get(g.id).events.push(ev);
   });
+  const hashYear = (location.hash.match(/^#y(\d{4})/) || [])[1];
+  const hashId = hashYear && groupOf(Number(hashYear)).id;
 
   const years = [];
   function setOpen(sec, open) {
@@ -68,7 +105,7 @@
     sec.querySelector('.ms-toggle').setAttribute('aria-expanded', String(open));
   }
 
-  [...byYear].forEach(([y, events], i) => {
+  [...byYear].forEach(([y, { label, events }], i) => {
     const sec = el('section', 'ms-year');
     sec.id = `y${y}`;
     const h = el('h2');
@@ -76,10 +113,10 @@
     btn.type = 'button';
     btn.setAttribute('aria-controls', `l${y}`);
     const peek = el('span', 'ms-peek');
-    peek.append(...events.map(ev => faIcon(ev.icon)));
+    peek.append(...[...new Set(events.map(ev => ev.icon))].map(faIcon));   // one of each kind
     const chev = el('i', 'fas fa-chevron-down ms-chev');
     chev.setAttribute('aria-hidden', 'true');
-    btn.append(el('span', 'ms-node'), el('span', 'ms-yr', y), chev, peek);
+    btn.append(el('span', 'ms-node'), el('span', 'ms-yr', label), chev, peek);
     h.append(btn);
     const ul = el('ul', 'ms-list');
     ul.id = `l${y}`;
@@ -87,7 +124,7 @@
     sec.append(h, ul);
     root.append(sec);
     years.push(sec);
-    setOpen(sec, i < openCount || location.hash === `#y${y}`);
+    setOpen(sec, i < openCount || hashId === y);
     btn.addEventListener('click', () => { setOpen(sec, !sec.classList.contains('open')); syncAll(); draw(); });
   });
 
@@ -150,7 +187,7 @@
   if ('ResizeObserver' in window) new ResizeObserver(draw).observe(root);
   else window.addEventListener('resize', draw, { passive: true });
 
-  // The years exist only now, so honour links such as notes.html#y2025 here
-  const target = /^#y\d{4}$/.test(location.hash) && document.getElementById(location.hash.slice(1));
+  // The groups exist only now, so honour links such as notes.html#y2025 (or #y2022, inside 2020-2024) here
+  const target = hashId && document.getElementById(`y${hashId}`);
   if (target) target.scrollIntoView();
 })();
