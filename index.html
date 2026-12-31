@@ -54,7 +54,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous">
-  <link rel="stylesheet" href="assets/style.css?v=20261231">
+  <link rel="stylesheet" href="assets/style.css?v=20261231t">
 </head>
 <body class="page-home">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -69,7 +69,7 @@
         <ul>
           <li><a href="./" aria-current="page">Home</a></li>
           <li><a href="research.html">Research</a></li>
-          <li><a href="notes.html">About</a></li>
+          <li><a href="notes.html">Milestones</a></li>
           <li><a href="collections.html">Collections</a></li>
         </ul>
       </nav>
@@ -161,6 +161,15 @@
       </div>
     </section>
 
+    <!-- ===== 3. NEWS (the newest five events from assets/milestones-data.js, filled in by assets/milestones.js) ===== -->
+    <section class="band news" id="news">
+      <div class="wrap">
+        <span class="eyebrow reveal">News</span>
+        <ul class="news-list reveal" id="newsList"></ul>
+        <a class="cbtn news-more reveal" href="notes.html">More <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+      </div>
+    </section>
+
     <!-- ===== 4. CONTACT ===== -->
     <section class="band connect" id="contact">
       <div class="wrap">
@@ -196,7 +205,7 @@
         <div class="footer-name">Jiayu Tang</div>
       </div>
       <nav class="footer-links" aria-label="Footer">
-        <a href="research.html">Research</a><a href="notes.html">About</a><a href="collections.html">Collections</a>
+        <a href="research.html">Research</a><a href="notes.html">Milestones</a><a href="collections.html">Collections</a>
       </nav>
       <div class="footer-social">
         <a href="mailto:jasper.tang859@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
@@ -210,6 +219,8 @@
 
   <button class="back-top" id="backTop" aria-label="Back to top"><i class="fas fa-arrow-up"></i></button>
 
+  <script src="assets/milestones-data.js?v=20261231j" defer></script>
+  <script src="assets/milestones.js?v=20261231j" defer></script>
   <script src="assets/script.js?v=20261214" defer></script>
   <!-- Visitor counts: GoatCounter (no cookies, no personal data, so no consent banner). Dashboard: https://jaspertang859.goatcounter.com -->
   <script data-goatcounter="https://jaspertang859.goatcounter.com/count"
