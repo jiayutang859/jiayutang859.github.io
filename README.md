@@ -56,9 +56,8 @@ linked from the footer and the About page, not the main nav.
 ## Adding to the Milestones page
 
 Edit `assets/milestones-data.js`; the comment at its top lists every field. Copy one
-`{ type: ..., title: ... },` line into its year, or copy a whole year block for a new year.
-The line and the layout adjust by themselves. Entries with `draft: true` are placeholders:
-they show in a local preview but never on the live site.
+`{ date: ..., place: ..., text: ... },` entry anywhere in the list and change it. Events are
+sorted and grouped by year automatically, and the road redraws itself.
 
 ## Adding to the Collections page
 

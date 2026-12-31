@@ -1,25 +1,19 @@
 /* ============================================================
    Milestones: renders assets/milestones-data.js into notes.html
-   Years alternate sides on wide screens and one curved line threads through them;
-   on narrow screens the line runs down the left with a gentle wave.
+   Wide screens: one road bends right, then left, with one year inside each bend.
+   Narrow screens: the road runs down the left with a gentle wave.
+   A dashed line links every event box to its point on the road.
    ============================================================ */
 (function milestones() {
   const root = document.getElementById('milestones');
   if (!root || !window.MILESTONES) return;
 
-  const TYPES = {
-    education:    ['Education',    'fa-graduation-cap'],
-    experience:   ['Experience',   'fa-briefcase'],
-    publication:  ['Publication',  'fa-file-lines'],
-    award:        ['Award',        'fa-trophy'],
-    scholarship:  ['Scholarship',  'fa-medal'],
-    funding:      ['Funding',      'fa-seedling'],
-    talk:         ['Talk',         'fa-microphone'],
-    presentation: ['Presentation', 'fa-person-chalkboard'],
-    service:      ['Service',      'fa-handshake-angle'],
+  const ICONS = {
+    education: 'fa-graduation-cap', defense: 'fa-user-graduate', research: 'fa-flask',
+    teaching: 'fa-chalkboard-user', talk: 'fa-microphone', poster: 'fa-person-chalkboard',
+    award: 'fa-trophy', funding: 'fa-seedling', service: 'fa-handshake-angle', publication: 'fa-file-lines',
   };
-  const showDrafts = location.hostname !== 'jiayutang859.github.io';
-  const SVG = 'http://www.w3.org/2000/svg';
+  const preview = location.hostname !== 'jiayutang859.github.io';
 
   const el = (tag, cls, text) => {
     const n = document.createElement(tag);
@@ -27,113 +21,102 @@
     if (text) n.textContent = text;
     return n;
   };
+  const svgEl = (tag, attrs) => {
+    const n = document.createElementNS('http://www.w3.org/2000/svg', tag);
+    Object.entries(attrs).forEach(([k, v]) => n.setAttribute(k, v));
+    return n;
+  };
 
-  // "J. Tang#, E. Deehan*" → highlighted name and superscript marks
-  function authorLine(text) {
-    const p = el('p', 'pub-meta');
-    text.split(/(J\. Tang|[#*])/).forEach(part => {
-      if (part === 'J. Tang') p.append(el('span', 'me', part));
-      else if (part === '#' || part === '*') p.append(el('sup', '', part));
-      else p.append(part);
-    });
-    return p;
-  }
-
-  function card(item) {
-    const [label, icon] = TYPES[item.type] || [item.type, 'fa-star'];
-    const li = el('li', `card ms-item ms-${item.type}`);
-    if (item.draft) li.classList.add('ms-draft');
-    if (item.photo) {
-      li.classList.add('has-photo');
-      const img = el('img', 'ms-photo');
-      img.src = item.photo.src;
-      img.alt = item.photo.alt || '';
-      li.append(img);
-    }
+  function box(ev) {
+    const li = el('li', 'ms-box');
+    const icon = el('span', 'ms-icon');
+    icon.setAttribute('aria-hidden', 'true');
+    icon.append(el('i', `fas ${ICONS[ev.icon] || 'fa-star'}`));
     const body = el('div', 'ms-body');
-    const top = el('p', 'ms-top');
-    const type = el('span', 'ms-type');
-    const i = el('i', `fas ${icon}`);
-    i.setAttribute('aria-hidden', 'true');
-    type.append(i, label);
-    top.append(type);
-    if (item.when) top.append(el('span', 'ms-when', item.when));
-    const h = el('h3');
-    if (item.link) {
-      const a = el('a', '', item.title);
-      a.href = item.link;
-      if (/^https?:/.test(item.link)) { a.target = '_blank'; a.rel = 'noopener'; }
-      h.append(a);
-    } else h.textContent = item.title;
-    body.append(top, h);
-    if (item.authors) body.append(authorLine(item.authors));
-    if (item.detail) body.append(el('p', 'ms-detail', item.detail));
-    li.append(body);
+    const meta = el('p', 'ms-meta');
+    meta.append(el('span', 'ms-date', ev.date), ' ', el('span', 'ms-place', ev.place));
+    body.append(meta, el('p', 'ms-text', ev.text));
+    li.append(icon, body);
+    if (ev.photo && ev.photo.src) {
+      const img = el('img', 'ms-photo');
+      img.src = ev.photo.src;
+      img.alt = ev.photo.alt || '';
+      li.append(img);
+    } else if (ev.photo && preview) li.append(el('span', 'ms-photo ms-photo-slot', 'Photo'));
     return li;
   }
 
-  window.MILESTONES
-    .map(y => ({ year: y.year, items: y.items.filter(it => showDrafts || !it.draft) }))
-    .filter(y => y.items.length)
-    .sort((a, b) => b.year - a.year)
-    .forEach(y => {
-      const sec = el('section', 'ms-year');
-      sec.id = `y${y.year}`;
-      const h = el('h2', 'ms-node', String(y.year));
-      h.id = `h${y.year}`;
-      sec.setAttribute('aria-labelledby', h.id);
-      const content = el('div', 'ms-content');
-      const ul = el('ul', 'ms-list');
-      ul.append(...y.items.map(card));
-      content.append(ul);
-      if (y.items.some(it => /[#*]/.test(it.authors || ''))) {
-        const key = el('p', 'pub-key ms-key');
-        key.append(el('sup', '', '#'), ' co-first author · ', el('sup', '', '*'), ' corresponding author');
-        content.append(key);
-      }
-      sec.append(h, content);
-      root.append(sec);
-    });
-
-  // --- The curve: bows outward beside each year, then sweeps across to the next one ---
-  const svg = document.createElementNS(SVG, 'svg');
-  svg.setAttribute('class', 'ms-curve');
-  svg.setAttribute('aria-hidden', 'true');
-  const paths = ['ms-road', 'ms-dash'].map(cls => {
-    const p = document.createElementNS(SVG, 'path');
-    p.setAttribute('class', cls);
-    svg.append(p);
-    return p;
+  // Newest first; an event with only a year goes after the dated ones of that year
+  const key = d => { const [y, m = 0, day = 0] = d.split('.').map(Number); return y * 10000 + m * 100 + day; };
+  const byYear = new Map();
+  [...window.MILESTONES].sort((a, b) => key(b.date) - key(a.date)).forEach(ev => {
+    const y = ev.date.split('.')[0];
+    if (!byYear.has(y)) byYear.set(y, []);
+    byYear.get(y).push(ev);
   });
-  root.prepend(svg);
+  byYear.forEach((events, y) => {
+    const sec = el('section', 'ms-year');
+    sec.id = `y${y}`;
+    const h = el('h2', '', y);
+    h.id = `h${y}`;
+    sec.setAttribute('aria-labelledby', h.id);
+    const ul = el('ul', 'ms-list');
+    ul.append(...events.map(box));
+    sec.append(h, ul);
+    root.append(sec);
+  });
 
+  const svg = svgEl('svg', { class: 'ms-map', 'aria-hidden': 'true' });
+  root.prepend(svg);
   const years = [...root.querySelectorAll('.ms-year')];
 
   function draw() {
-    const box = root.getBoundingClientRect();
-    if (!box.width || !years.length) return;
-    const pts = years.map(sec => {
-      const s = sec.getBoundingClientRect();
-      const n = sec.querySelector('.ms-node').getBoundingClientRect();
-      const x = n.left + n.width / 2 - box.left;
-      return { x, y: n.top + n.height / 2 - box.top, top: s.top - box.top, bottom: s.bottom - box.top,
-               out: x < box.width / 2 ? -1 : 1 };
-    });
-    const wide = pts.some(p => p.out > 0);
-    let d = `M${pts[0].x} ${pts[0].y}`;
-    pts.forEach((p, i) => {
-      const next = pts[i + 1];
-      if (!next) { d += ` L${p.x} ${p.bottom + 28}`; return; }
-      const side = wide ? p.out : (i % 2 ? 1 : -1);
-      const bow = wide ? Math.min(40, (p.bottom - p.y) * 0.25) : 12;
-      const xe = p.x + side * bow;                        // outermost point of the bow
-      const h = (p.bottom - p.y) / 2;
-      d += ` C${p.x} ${p.y + h} ${xe} ${p.bottom - h} ${xe} ${p.bottom}`;
-      const k = (next.top - p.bottom) * (wide ? 0.95 : 0.5);   // arrive at the top of the next year
-      d += ` C${xe} ${p.bottom + k} ${next.x} ${next.top - k} ${next.x} ${next.top} L${next.x} ${next.y}`;
-    });
-    svg.setAttribute('viewBox', `0 0 ${box.width} ${box.height}`);
-    paths.forEach(p => p.setAttribute('d', d));
+    const W = root.clientWidth, H = root.clientHeight;
+    if (!W || !years.length) return;
+    const o = root.getBoundingClientRect();
+    const rel = n => { const r = n.getBoundingClientRect(); return { l: r.left - o.left, r: r.right - o.left, t: r.top - o.top, b: r.bottom - o.top }; };
+    const wide = window.matchMedia('(min-width: 701px)').matches;
+    const secs = years.map(rel);
+    let d, roadX;                       // roadX(year index, y) = centre of the road at that height
+
+    if (wide) {
+      const rx = W >= 850 ? 170 : 110, inset = W >= 850 ? 70 : 50;
+      const cross = i => (secs[i - 1].b + secs[i].t) / 2;     // height where the road crosses between years
+      const bends = secs.map((s, i) => {
+        const side = i % 2 ? -1 : 1;
+        const top = i ? cross(i) : s.t - 10;
+        const bot = i < secs.length - 1 ? cross(i + 1) : s.b + 50;
+        const ry = Math.min((bot - top) / 2, 210);
+        const X = side > 0 ? W - inset : inset;
+        return { side, top, bot, ry, X, x0: X - side * rx };
+      });
+      d = `M${W * 0.45} ${bends[0].top}`;
+      bends.forEach(b => {
+        const sweep = b.side > 0 ? 1 : 0;
+        d += ` L${b.x0} ${b.top} A${rx} ${b.ry} 0 0 ${sweep} ${b.X} ${b.top + b.ry} L${b.X} ${b.bot - b.ry} A${rx} ${b.ry} 0 0 ${sweep} ${b.x0} ${b.bot}`;
+      });
+      d += ` L${W * 0.5} ${bends[bends.length - 1].bot}`;
+      roadX = (i, y) => {
+        const b = bends[i];
+        const dy = y < b.top + b.ry ? b.top + b.ry - y : Math.max(0, y - (b.bot - b.ry));
+        return b.x0 + b.side * rx * Math.sqrt(Math.max(0, 1 - (dy / b.ry) ** 2));
+      };
+    } else {
+      roadX = (i, y) => 20 + 8 * Math.sin(y / 110);
+      d = `M${roadX(0, 36)} 36`;
+      for (let y = 40; y <= H; y += 10) d += ` L${roadX(0, y).toFixed(1)} ${y}`;
+    }
+
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    const links = [], dots = [];
+    years.forEach((sec, i) => sec.querySelectorAll('.ms-box').forEach(n => {
+      const b = rel(n), mid = (b.t + b.b) / 2;
+      const y = wide ? mid - 16 : mid, x = roadX(i, y);
+      const from = x > b.r ? b.r : b.l, half = (from + x) / 2;
+      links.push(svgEl('path', { class: 'ms-link', d: `M${from} ${mid} C${half} ${mid} ${half} ${y} ${x} ${y}` }));
+      dots.push(svgEl('circle', { class: 'ms-dot', cx: x, cy: y, r: wide ? 11 : 7 }));
+    }));
+    svg.replaceChildren(svgEl('path', { class: 'ms-road', d }), svgEl('path', { class: 'ms-dash', d }), ...links, ...dots);
   }
 
   draw();

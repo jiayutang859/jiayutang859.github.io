@@ -371,52 +371,45 @@ a.card:hover { text-decoration: none; transform: translateY(-3px); box-shadow: v
 .about-story p { margin-bottom: 1rem; font-size: 1.02rem; line-height: 1.7; }
 .about-story p:last-child { margin-bottom: 0; }
 
-/* Milestones timeline (notes.html; rendered by assets/milestones.js, which also draws the curve) */
-.milestones { position: relative; padding-top: 1.5rem; }
-.ms-curve { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
-.ms-curve path { fill: none; stroke-linecap: round; }
-.ms-road { stroke: #2f7d4a; stroke-width: 12; opacity: 0.85; }
-.ms-dash { stroke: #fff; stroke-width: 1.8; stroke-dasharray: 9 11; opacity: 0.9; }
-.ms-year { position: relative; display: grid; grid-template-columns: 112px minmax(0, 1fr); column-gap: 2.75rem; margin-bottom: 7rem; }
-.ms-year:nth-of-type(even) { grid-template-columns: minmax(0, 1fr) 112px; }
-.ms-year:nth-of-type(even) .ms-node { grid-column: 2; grid-row: 1; }
-.ms-year:nth-of-type(even) .ms-content { grid-column: 1; grid-row: 1; }
-.ms-year:last-of-type { margin-bottom: 2.5rem; }
-.ms-node {
-  position: relative; z-index: 1; justify-self: center; align-self: start;
-  width: 92px; height: 92px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
-  background: var(--surface); border: 5px solid #2f7d4a; box-shadow: var(--shadow-md); font-size: 1.5rem;
+/* Milestones (notes.html; rendered by assets/milestones.js, which also draws the road) */
+.milestones { --road: #b9d9c4; --leaf: #7fae90; --pine: #1d4a33; position: relative; padding: 2.5rem 0 4rem; }
+.ms-map { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.ms-map path { fill: none; stroke-linecap: round; }
+.ms-road { stroke: var(--road); stroke-width: 46; stroke-linejoin: round; opacity: 0.6; }
+.ms-dash, .ms-link { stroke: var(--leaf); stroke-width: 2.5; stroke-dasharray: 9 9; }
+.ms-dot { fill: #fbfdfb; stroke: var(--leaf); stroke-width: 4; }
+.ms-year { position: relative; width: calc(100% - 270px); margin-bottom: 9.5rem; }
+.ms-year:nth-of-type(even) { margin-left: auto; }
+.ms-year:last-of-type { margin-bottom: 0; }
+.ms-year h2 { font-size: 3rem; font-weight: 400; line-height: 1.1; color: var(--pine); margin-bottom: 1rem; }
+.ms-list { list-style: none; display: grid; gap: 1.1rem; }
+.ms-box {
+  display: flex; align-items: center; gap: 1rem; width: 86%; padding: 1rem 1.25rem;
+  background: var(--surface); border-radius: 16px; box-shadow: 0 8px 26px rgba(29, 74, 51, 0.13);
 }
-.ms-year:first-of-type .ms-node { background: #2f7d4a; color: #fff; }
-.ms-list { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.9rem; }
-.ms-item { --c: var(--accent); padding: 1rem 1.15rem; }
-.ms-item.has-photo { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 1rem; align-items: center; }
-.ms-photo { width: 84px; height: 112px; object-fit: cover; object-position: top center; border-radius: 10px; }
-.ms-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 0.75rem; margin-bottom: 0.3rem; font-size: 0.76rem; line-height: 1.6; }
-.ms-type { color: var(--c); font-weight: 700; }
-.ms-type i { width: 1.3em; margin-right: 0.35rem; text-align: center; }
-.ms-when { color: var(--muted); white-space: nowrap; }
-.ms-item h3 { font-family: var(--sans); font-size: 0.94rem; font-weight: 600; line-height: 1.45; letter-spacing: 0; }
-.ms-item h3 a { color: inherit; text-decoration: underline; text-decoration-color: var(--accent-bd); text-underline-offset: 3px; }
-.ms-item h3 a:hover { color: var(--accent); }
-.ms-detail, .ms-item .pub-meta { margin-top: 0.2rem; font-size: 0.84rem; line-height: 1.5; color: var(--muted); }
-.ms-key { margin: 0.7rem 0 0; }
-.ms-experience { --c: #0b727c; }
-.ms-publication { --c: #7a3fa0; }
-.ms-award, .ms-scholarship { --c: var(--warm); }
-.ms-funding { --c: var(--green); }
-.ms-talk, .ms-presentation { --c: #b8325a; }
-.ms-service { --c: var(--s2); }
-.ms-draft { background: rgba(255, 255, 255, 0.55); border: 2px dashed #8a93a3; box-shadow: none; }
-.ms-draft h3, .ms-draft .ms-type { color: var(--muted); font-style: italic; }
-@media (max-width: 1080px) { .ms-list { grid-template-columns: minmax(0, 1fr); } }
+.ms-box:nth-child(even) { margin-left: 14%; }
+.ms-icon {
+  flex: none; width: 38px; height: 38px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  background: #e4f1e8; color: #2f7d4a; font-size: 0.95rem;
+}
+.ms-body { flex: 1; min-width: 0; }
+.ms-meta { font-size: 0.84rem; line-height: 1.5; color: var(--muted); }
+.ms-date { font-weight: 700; color: #2f7d4a; margin-right: 0.35rem; }
+.ms-text { margin-top: 0.15rem; font-size: 0.98rem; line-height: 1.5; color: var(--ink); }
+.ms-photo { flex: none; width: 96px; height: 120px; object-fit: cover; object-position: top center; border-radius: 12px; }
+.ms-photo-slot { display: flex; align-items: center; justify-content: center; background: #e4f1e8; color: var(--muted); font-size: 0.8rem; }
+@media (max-width: 1080px) { .ms-year { width: calc(100% - 200px); } .ms-box { width: 92%; } .ms-box:nth-child(even) { margin-left: 8%; } }
 @media (max-width: 700px) {
-  .ms-year, .ms-year:nth-of-type(even) { grid-template-columns: 60px minmax(0, 1fr); column-gap: 0.9rem; margin-bottom: 2.5rem; }
-  .ms-year:nth-of-type(even) .ms-node { grid-column: 1; }
-  .ms-year:nth-of-type(even) .ms-content { grid-column: 2; }
-  .ms-node { width: 58px; height: 58px; border-width: 4px; font-size: 1rem; }
-  .ms-road { stroke-width: 8; }
-  .ms-dash { stroke-width: 1.3; }
+  .milestones { padding: 1rem 0 2rem; }
+  .ms-year, .ms-year:nth-of-type(even) { width: auto; margin: 0 0 2.5rem 58px; }
+  .ms-year h2 { font-size: 2.2rem; }
+  .ms-box, .ms-box:nth-child(even) { width: 100%; margin-left: 0; flex-wrap: wrap; gap: 0.75rem; padding: 0.9rem 1rem; }
+  .ms-icon { width: 32px; height: 32px; font-size: 0.8rem; align-self: flex-start; }
+  .ms-body { flex-basis: calc(100% - 32px - 0.75rem); }
+  .ms-photo { margin-left: calc(32px + 0.75rem); }
+  .ms-road { stroke-width: 24; }
+  .ms-dash, .ms-link { stroke-width: 2; stroke-dasharray: 6 6; }
+  .ms-dot { stroke-width: 3; }
 }
 
 /* Journey timeline */
