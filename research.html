@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous">
-  <link rel="stylesheet" href="assets/style.css?v=20261230">
+  <link rel="stylesheet" href="assets/style.css?v=20261231">
 </head>
 <body class="page-research">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -50,42 +50,39 @@
 
       <h1 class="sr-only">Research</h1>
 
+      <!-- ===== RESEARCH INTEREST ===== -->
+      <section class="r-section" id="research-interest">
+        <h2 class="eyebrow">Research interest</h2>
+        <p class="interest-text">I study how antibodies bind antigens by combining AI models for structure prediction and antibody design with experimental data. My goal is a mechanistic understanding of binding that can guide antibody design.</p>
+      </section>
+
       <!-- ===== 1. CURRENT RESEARCH ===== -->
       <section class="r-section" id="current">
         <span class="eyebrow">1 · Current research</span>
-        <article class="card project current project-split" id="antibody-frameworks">
-          <header class="project-hd">
-            <div>
-              <h2>How different frameworks affect antibody–antigen binding</h2>
-              <p class="project-desc">Generative models can now design complementarity-determining regions (CDRs) from scratch, but the framework that scaffolds them is usually treated as a fixed choice. I investigate diverse human frameworks to ask how different frameworks affect design success, and whether there are general rules for choosing or engineering them.</p>
-            </div>
-            <div class="logo-slot"><img src="assets/logos/uf.svg" alt="University of Florida"></div>
-          </header>
-          <figure class="fv-figure">
-            <div class="mol-panel fv-panel">
+        <div class="work-grid two">
+          <article class="card work reveal" id="antibody-frameworks">
+            <div class="proj-viz mol-panel">
               <div class="mol-glow" aria-hidden="true"></div>
               <div id="molViewer" class="mol-viewer" data-pdb="assets/data/5i19-fv-backbone.pdb" data-scheme="fv" role="img" aria-label="Rotating 3D model of a human germline antibody Fv (IGHV3-23 heavy chain, IGKV1-39 light chain), framework regions coloured by chain and CDRs shown in grey"></div>
             </div>
-            <figcaption class="mol-caption fv-legend"><span class="mol-src"><a href="https://www.rcsb.org/structure/5I19" target="_blank" rel="noopener">PDB 5I19</a></span></figcaption>
-          </figure>
-        </article>
-
-        <article class="card project current project-split" id="cr9114-frameworks">
-          <header class="project-hd">
-            <div>
-              <h2>Dissecting the Functional Role of Antibody Frameworks in Antigen Binding</h2>
-              <p class="project-desc">The complementarity-determining regions (CDRs) sit on a framework that may shape their conformation, stability, and presentation. I select specific antigens paired with different frameworks for experiments to validate their functional role.</p>
+            <div class="work-body">
+              <div class="pc-top"><img src="assets/logos/uf.svg" alt="University of Florida"><a class="pdb-link" href="https://www.rcsb.org/structure/5I19" target="_blank" rel="noopener">PDB 5I19</a></div>
+              <h3>How different frameworks affect antibody–antigen binding</h3>
+              <p>Generative models can now design complementarity-determining regions (CDRs) from scratch, but the framework that scaffolds them is usually treated as a fixed choice. I investigate diverse human frameworks to ask how different frameworks affect design success, and whether there are general rules for choosing or engineering them.</p>
             </div>
-            <div class="logo-slot"><img src="assets/logos/uf.svg" alt="University of Florida"></div>
-          </header>
-          <figure class="fv-figure">
-            <div class="mol-panel fv-panel">
+          </article>
+          <article class="card work reveal" id="cr9114-frameworks">
+            <div class="proj-viz mol-panel">
               <div class="mol-glow" aria-hidden="true"></div>
               <div class="mol-viewer" data-pdb="assets/data/5cjq-ha-stem-cr9114-backbone.pdb" data-scheme="ha" role="img" aria-label="Rotating 3D model of an engineered trimeric influenza H1 hemagglutinin stem (mini-HA) with three CR9114 Fabs bound, one per protomer; the stem is coloured as the antigen, the antibody heavy and light chains by chain, and the CDRs in grey"></div>
             </div>
-            <figcaption class="mol-caption fv-legend"><span class="mol-src"><a href="https://www.rcsb.org/structure/5CJQ" target="_blank" rel="noopener">PDB 5CJQ</a></span></figcaption>
-          </figure>
-        </article>
+            <div class="work-body">
+              <div class="pc-top"><img src="assets/logos/uf.svg" alt="University of Florida"><a class="pdb-link" href="https://www.rcsb.org/structure/5CJQ" target="_blank" rel="noopener">PDB 5CJQ</a></div>
+              <h3>Dissecting the Functional Role of Antibody Frameworks in Antigen Binding</h3>
+              <p>The complementarity-determining regions (CDRs) sit on a framework that may shape their conformation, stability, and presentation. I select specific antigens paired with different frameworks for experiments to validate their functional role.</p>
+            </div>
+          </article>
+        </div>
       </section>
 
       <!-- ===== 2. PREVIOUS RESEARCH ===== -->
@@ -168,9 +165,15 @@
                   <span class="viz-tag">Randomized crossover · 12 weeks · 3 dry bean market classes</span>
                 </div>
                 <div class="work-body">
-                  <div class="pc-top"><img src="assets/logos/unl.svg" alt="University of Nebraska–Lincoln"><span class="pill warm">Manuscript in prep</span></div>
+                  <div class="pc-top"><img src="assets/logos/unl.svg" alt="University of Nebraska–Lincoln"></div>
                   <h3>Dry beans, the gut microbiome, and human health: a pilot clinical trial</h3>
                   <p>A 12-week randomized crossover trial in which the same participants ate white beans, pink beans, and a mixture in turn, with microbiome, blood, blood-pressure, and dietary data collected at every phase. Registered at ClinicalTrials.gov: <a href="https://clinicaltrials.gov/study/NCT06935435" target="_blank" rel="noopener">NCT06935435</a>.</p>
+                  <div class="work-pub">
+                    <span class="pill warm">In prep</span>
+                    <p class="pub-title">Exploring the impact of different dietary pulse market classes on human gut microbiota and health</p>
+                    <p class="pub-meta"><span class="me">J. Tang</span><sup>#</sup>, C. Adinchezor<sup>#</sup>, …, E. Deehan<sup>*</sup></p>
+                    <p class="pub-key"><sup>#</sup> co-first author · <sup>*</sup> corresponding author</p>
+                  </div>
                 </div>
               </article>
 
@@ -231,9 +234,15 @@
                   <span class="viz-tag">Systematic review · 1,800+ records · LLM-assisted extraction</span>
                 </div>
                 <div class="work-body">
-                  <div class="pc-top"><img src="assets/logos/unl.svg" alt="University of Nebraska–Lincoln"><span class="pill warm">Manuscript in prep</span></div>
+                  <div class="pc-top"><img src="assets/logos/unl.svg" alt="University of Nebraska–Lincoln"></div>
                   <h3>Dietary pulses and human nutrition: a systematic review</h3>
                   <p>A PROSPERO-registered review (<a href="https://www.crd.york.ac.uk/PROSPERO/view/CRD420261350487" target="_blank" rel="noopener">CRD420261350487</a>) of pulse market-class intervention trials: 1,800+ records screened with machine-learning tools, and data extracted with a large language model (Gemini 3 Pro), every value verified by two human reviewers.</p>
+                  <div class="work-pub">
+                    <span class="pill warm">In prep</span>
+                    <p class="pub-title">Effect of distinct dietary pulse market classes on gut microbiome and health markers: a systematic review of intervention trials</p>
+                    <p class="pub-meta"><span class="me">J. Tang</span><sup>#</sup>, C. Rasmussen<sup>#</sup>, E. Deehan<sup>*</sup></p>
+                    <p class="pub-key"><sup>#</sup> co-first author · <sup>*</sup> corresponding author</p>
+                  </div>
                 </div>
               </article>
           </div>

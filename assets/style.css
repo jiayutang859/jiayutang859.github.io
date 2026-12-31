@@ -364,8 +364,9 @@ a.card:hover { text-decoration: none; transform: translateY(-3px); box-shadow: v
 .about-photo figcaption i { color: var(--accent); margin-right: 0.3rem; }
 .about-photo .fun { margin-top: 0.5rem; font-size: 0.8rem; font-style: italic; color: var(--muted); text-align: center; line-height: 1.5; }
 .about-top .page-hero { padding: 0; }
-/* About header: heading + research interest beside the photo; everything after spans the full width */
+/* About header: heading + publications beside the photo; everything after spans the full width */
 .hero-with-photo { display: grid; grid-template-columns: minmax(0, 1fr) 240px; column-gap: 2rem; row-gap: 2.25rem; align-items: start; }
+.hero-with-photo .about-photo { grid-column: 2; grid-row: 1 / span 2; }
 .hero-with-photo .about-rest { grid-column: 1 / -1; }
 .about-story p { margin-bottom: 1rem; font-size: 1.02rem; line-height: 1.7; }
 .about-story p:last-child { margin-bottom: 0; }
@@ -423,7 +424,6 @@ a.card:hover { text-decoration: none; transform: translateY(-3px); box-shadow: v
 .project-hd { display: flex; justify-content: space-between; gap: 1.5rem; align-items: flex-start; margin-bottom: 1.5rem; padding-bottom: 1.25rem; border-bottom: 1px solid var(--border); }
 .project-hd h2 { font-size: clamp(1.45rem, 2.6vw, 1.9rem); margin: 0.2rem 0 0.5rem; }
 .project-where { font-size: 0.88rem; color: var(--muted); }
-.project-desc { font-size: 0.95rem; line-height: 1.65; margin-top: 0.8rem; }
 .project-hd .logo-slot { width: 110px; height: 52px; }
 
 .question {
@@ -704,7 +704,7 @@ a.work:hover .work-cta i { transform: translateX(3px); }
 .work-hd h3 { font-size: 0.82rem; font-family: var(--sans); font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
 .work-hd::after { content: ''; flex: 1; height: 1px; background: var(--border); }
 .work-grid.one { grid-template-columns: 1fr; }
-.work-grid.two { grid-template-columns: repeat(2, 1fr); }
+.work-grid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .work.wide { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
 .work.wide .proj-viz { aspect-ratio: auto; min-height: 360px; border-bottom: none; border-right: 1px solid var(--border); }
 .work.wide .work-body { padding: 2.1rem 2.4rem; justify-content: center; gap: 0.9rem; }
@@ -926,7 +926,7 @@ a.work:hover .work-cta i { transform: translateX(3px); }
 .connect-title .dot { color: var(--accent); }
 .connect .sec-intro { margin-bottom: 2.25rem; }
 .connect-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
-.connect-grid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 760px; }
+.connect-grid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 @media (max-width: 560px) { .connect-grid.two { grid-template-columns: minmax(0, 1fr); } }
 .connect-card {
   display: flex; align-items: center; gap: 0.9rem; height: 100%;
@@ -1111,7 +1111,7 @@ a.thought:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); tex
   .foundation .logo-slot { justify-content: flex-start; }
   .about-photo { max-width: 280px; }
   .hero-with-photo { grid-template-columns: 1fr; gap: 2rem; }
-  .hero-with-photo .about-photo { max-width: 220px; }
+  .hero-with-photo .about-photo { grid-column: 1; grid-row: auto; max-width: 220px; }
   .cta-band { grid-template-columns: 1fr; padding: 2.25rem 1.75rem; }
 
   .qa-grid { grid-template-columns: 1fr; }
@@ -1185,7 +1185,7 @@ a.thought:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); tex
    ============================================================ */
 /* Text on top, the project card below at full width. */
 .focus-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; }
-.focus-statement { font-size: 0.95rem; line-height: 1.65; color: var(--text); margin-top: 0.6rem; max-width: 74ch; }
+.focus-statement { font-size: 0.95rem; line-height: 1.65; color: var(--text); margin-top: 0.6rem; }
 .focus-statement em { font-style: normal; font-weight: 600; color: var(--accent); }
 .focus-fig { margin: 0; }
 .focus-art { width: 100%; height: auto; display: block; overflow: visible; }
@@ -1236,6 +1236,11 @@ a.thought:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); tex
 .focus-art .fz-dom .blk { stroke-width: 1.6; }
 .focus-art .fz-dom.h .blk { fill: #dbe7fd; stroke: #1b3f8f; } .focus-art .fz-dom.l .blk { fill: #fdecc8; stroke: #9a5b06; }
 .focus-art .fz-dom.h .strand { fill: #2563eb; } .focus-art .fz-dom.l .strand { fill: #f59e0b; }
+/* research focus: the framework regions are ringed in the sequence and in the structure */
+.focus-art .fr-ring rect { fill: none; stroke: #d6186f; stroke-width: 2; }
+.focus-art .fr-ring.big rect { fill: rgba(214, 24, 111, 0.05); stroke-width: 3; }
+.focus-art .fr-tag rect { fill: #d6186f; }
+.focus-art .fr-tag text { fill: #fff; font-size: 12px; font-weight: 700; text-anchor: middle; dominant-baseline: central; }
 .focus-art .fz-dom .nm { font-size: 12px; font-weight: 700; text-anchor: middle; }
 .focus-art .fz-dom.h .nm { fill: #12306f; } .focus-art .fz-dom.l .nm { fill: #45280a; }
 .focus-art .fz-loop { fill: none; stroke: #1a9462; stroke-width: 4.4; stroke-linecap: round; stroke-linejoin: round; }
@@ -1483,7 +1488,7 @@ a.focus-card:hover .fc-more i { transform: translateX(4px); }
 @media (prefers-reduced-motion: reduce) { .focus-card, .fc-more i { transition: none; } }
 
 /* About page (notes.html): publications and awards beside the photo */
-.shelf-hero h1 { margin-bottom: 1.5rem; }
+.shelf-hero h1 { margin-bottom: 0; }
 .pub-block + .pub-block { margin-top: 2.25rem; }
 .pub-hd { font-size: 1.35rem; margin-bottom: 0.35rem; }
 .pub-key { font-size: 0.8rem; color: var(--muted); margin-bottom: 0.9rem; }
@@ -1512,28 +1517,13 @@ a.focus-card:hover .fc-more i { transform: translateX(4px); }
 .shelf-buttons { padding: 2.5rem 0; }
 .shelf-buttons .toc { margin-top: 0; justify-content: center; }
 
-/* Research · current project: rotating germline Fv (PDB 5I19) */
-.fv-figure { margin: 0; }
-.fv-panel { height: 340px; }
-.fv-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem 1.25rem; margin-top: 0.75rem; font-size: 0.82rem; color: var(--muted); }
-.fv-legend span { display: inline-flex; align-items: center; gap: 0.4rem; }
-.fv-legend .mol-src a { color: inherit; text-decoration: underline; text-decoration-color: var(--border); text-underline-offset: 3px; }
-@media (max-width: 600px) { .fv-panel { height: 260px; } }
-/* Current project card: text left (30%), rotating structure right (70%) */
-.project-split { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 7fr); gap: 1.5rem; align-items: center; }
-/* Previous-research cards: each card (and so its diagram) is one picture-width wide */
-@media (min-width: 901px) {
-  #previous .work-grid.two { grid-template-columns: repeat(2, minmax(0, min(var(--fig-w), 133vh))); justify-content: center; }
-}
-.project-split .project-hd { flex-direction: column; align-items: flex-start; gap: 1rem; margin: 0; padding: 0; border-bottom: 0; }
-.project-split .project-hd .logo-slot { order: -1; justify-content: flex-start; }
-.project-split .project-hd h2 { font-size: clamp(1.25rem, 1.75vw, 1.75rem); }
-.project-split .fv-panel { height: clamp(440px, 36vw, 620px); }
-@media (max-width: 1000px) {
-  .project-split { grid-template-columns: 1fr; gap: 1.25rem; }
-  .project-split .project-hd h2 { font-size: 1.45rem; }
-  .project-split .fv-panel { height: clamp(260px, 50vw, 420px); }
-}
+/* Research · current boxes: same card as the previous research, with a rotating structure on top */
+.pdb-link { font-size: 0.82rem; color: var(--muted); text-decoration: underline; text-decoration-color: var(--border); text-underline-offset: 3px; white-space: nowrap; }
+/* Paper behind a project: status, title, authors */
+.work-pub { margin-top: auto; padding-top: 1rem; border-top: 1px solid var(--border); display: grid; gap: 0.3rem; }
+.work-pub .pill { justify-self: start; margin: 0 0 0.2rem; }
+.work-pub .pub-title { font-size: 0.9rem; line-height: 1.45; }
+.work-pub .pub-key { font-size: 0.75rem; margin: 0; }
 
 /* Publications: title line, then "authors et al. · Journal, Year" */
 .pub-list li { display: flex; flex-direction: column; gap: 0.15rem; }
