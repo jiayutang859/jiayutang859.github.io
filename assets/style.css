@@ -1703,3 +1703,95 @@ body[class*="page"]::before {
 body[class*="page"] .hero, body[class*="page"] .band.alt, body[class*="page"] .connect,
 body[class*="page"] .shelf-section.alt { background: none; }
 body[class*="page"] .hero-bg { display: none; }
+
+/* ============================================================
+   Compact desktop scale (Home, Research, Milestones, Collections)
+   Turned on by class="compact" on <html>, so the long-form essays in notes/ keep their reading size.
+   Only above 900px: phones and tablets keep the sizes set earlier in this file.
+   1rem = 14.72px here, which gives three text sizes: body 14px · secondary 12.4px · labels 11.2px.
+   ============================================================ */
+@media (min-width: 901px) {
+  html.compact { font-size: 92%; --header-h: 50px; --fs-body: 0.95rem; --fs-small: 0.84rem; --fs-label: 0.76rem; }
+  .compact body { font-size: var(--fs-body); line-height: 1.6; }
+
+  /* One size per role */
+  .compact :is(.who-facts dd, .focus-statement, .interest-text, .news-text, .ms-text, .work-body > p, .work-pub .pub-title, .cbtn, .fc-more, .col-note-s) { font-size: var(--fs-body); line-height: 1.55; }
+  .compact :is(.news-date, .news-place, .ms-meta, .ms-all, .pub-meta, .pdb-link, .col-count, .footer-links) { font-size: var(--fs-small); }
+  .compact :is(.eyebrow, .hello, .who-facts dt, .work-hd h3, .pill, .work-pub .pub-key, .col-note-n, .footer-note) { font-size: var(--fs-label); }
+  .compact :is(.work-body h3, .connect-card strong) { font-size: 1.15rem; }
+
+  /* Header, footer, shared sections */
+  .compact .brand-name { font-size: 1.2rem; }
+  .compact .site-nav a { font-size: 0.9rem; padding: 0.35rem 0.8rem; }
+  .compact .site-footer { margin-top: 1.5rem; padding: 1.4rem 0 1.2rem; }
+  .compact .site-footer .wrap { gap: 0.9rem; }
+  .compact .footer-note { padding-top: 0.8rem; }
+  .compact .band, .compact .band.news { padding: 1.75rem 0; }
+  .compact .eyebrow { margin-bottom: 0.4rem; }
+  .compact .cbtn { padding: 0.4rem 1rem; }
+  .compact .connect-btns { margin: 0.2rem 0 0.9rem; }
+  .compact .connect-card { padding: 0.6rem 1rem; }
+  .compact .connect-icon { width: 34px; height: 34px; border-radius: 10px; font-size: 0.95rem; }
+
+  /* Home */
+  .compact .hero-inner.who { padding-top: 1.9rem; padding-bottom: 1.9rem; }
+  .compact .hello { margin-bottom: 0.5rem; }
+  .compact .hero-heading { font-size: 2.7rem; margin-bottom: 0.9rem; }
+  .compact .who-facts { margin-bottom: 0; }
+  .compact .portrait { width: 192px; margin: 0.2rem 12px 0.8rem 2.5rem; }
+  .compact .portrait-frame::before { inset: 9px -9px -9px 9px; }
+  .compact .focus-grid { gap: 1rem; }
+  .compact .focus-statement { margin-top: 0; }
+  .compact .focus-card { padding: 1rem 2rem 1rem 1.25rem; }
+  .compact .focus-card .focus-art { max-width: 500px; }
+  .compact .focus-art .fa-gene text { font-size: 9.4px; }
+  .compact .focus-art .fa-dom text { font-size: 8.8px; }
+  .compact .fc-more i { width: 38px; height: 38px; font-size: 0.95rem; }
+  .compact .news-list { margin: 0.2rem 0 0.9rem; padding: 0.2rem 1.2rem; }
+  .compact .news-list li { padding: 0.45rem 0; }
+  .compact .news-icon { width: 28px; height: 28px; }
+
+  /* Research */
+  .compact .r-section { padding: 1.5rem 0 0.4rem; }
+  .compact #previous { padding-bottom: 1.75rem; }
+  .compact .work-hd { margin-bottom: 0.7rem; }
+  .compact .work-grid { gap: 1.25rem; }
+  .compact .proj-viz { aspect-ratio: 3 / 2; }
+  .compact .proj-viz.mol-panel { aspect-ratio: 2 / 1; }
+  .compact .work-body { padding: 1rem 1.25rem 1.1rem; gap: 0.45rem; }
+  .compact .work .pc-top { min-height: 28px; }
+  .compact .work .pc-top img { height: 26px; }
+  .compact .work-pub { padding-top: 0.7rem; gap: 0.2rem; }
+
+  .compact .viz-tag { font-size: 0.7rem; }
+
+  /* Milestones */
+  .compact .shelf-hero { padding: 1.75rem 0 1rem; }
+  .compact .shelf-hero h1 { font-size: 2.4rem; }
+  .compact .milestones { padding: 0.75rem 0 1rem; }
+  .compact .ms-year { margin-bottom: 2.4rem; }
+  .compact .ms-year:last-of-type { margin-bottom: 0; }
+  .compact .ms-year h2 { font-size: 1.85rem; }
+  .compact .ms-node { width: 16px; height: 16px; }
+  .compact .ms-list { gap: 0.6rem; padding-top: 0.5rem; }
+  .compact .ms-year:nth-of-type(even) .ms-list { padding-top: 0.5rem; }
+  .compact .ms-box { padding: 0.55rem 0.9rem; }
+  .compact .ms-icon { width: 30px; height: 30px; }
+  .compact .ms-photo { width: 104px; height: 78px; border-radius: 8px; }
+  .compact .ms-road { stroke-width: 9; }
+
+  /* Collections */
+  .compact .col-stage { padding: 1.75rem 0 2rem; }
+  .compact .col-mast { margin-bottom: 1.4rem; }
+  .compact .col-title { font-size: 3rem; }
+  .compact .col-sub { font-size: 2.1rem; }
+  .compact .col-frame { aspect-ratio: 4 / 5; }
+  .compact .col-note { padding: 1.2rem; gap: 0.6rem; }
+  .compact .col-note-t { font-size: 1.5rem; }
+  .compact .col-label { padding-top: 0.5rem; }
+  .compact .col-label strong { font-size: 1.25rem; }
+  .compact .col-shelf { padding: 1.5rem 0 2rem; }
+  .compact .col-shelf-title { font-size: 1.7rem; margin-bottom: 1rem; }
+}
+/* Narrow laptop windows: the note panel is shorter, so its summary shows fewer lines */
+@media (min-width: 901px) and (max-width: 1150px) { .compact .col-note-s { -webkit-line-clamp: 3; line-clamp: 3; } }
