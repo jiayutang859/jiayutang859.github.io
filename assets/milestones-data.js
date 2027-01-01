@@ -5,14 +5,14 @@
 
    TO ADD AN EVENT: copy one { ... }, line anywhere in the list and edit it.
 
-   date   "2026.5.11", "2026.5" or "2026"; decides the group and the order
+   date   "2026.5.11"; decides the group and the order. Day unknown: use the 1st, "2026.5.1"
    place  (optional) where it happened
    text   one sentence
    icon   education | defense | research | teaching | talk | poster | work |
           award | funding | service | publication
    link   (optional) web address; the sentence becomes a link
    photo  (optional) { src: "assets/images/milestones/....jpg", alt: "what it shows" }
-          Shown in a 4:3 frame; save new pictures as 720 x 540 JPG so they all match.
+          Shown in a 4:3 frame and enlarged on click; save new pictures as 720 x 540 JPG so they all match.
           With src: "" a "photo" slot shows in local preview, never on the live site.
 
    MILESTONES_OPEN    how many of the newest groups start unfolded (the rest open on click)
@@ -22,8 +22,8 @@ window.MILESTONES_OPEN = 3;
 window.MILESTONES_GROUPS = [{ from: 2020, to: 2024 }];
 
 window.MILESTONES = [
-  { date: "2027.1", place: "University of Florida", icon: "education",
-    text: "Jiayu starts his Ph.D. in Comparative Biomedical Sciences with a Graduate Research Assistantship!" },
+  { date: "2027.1.1", place: "University of Florida", icon: "education",
+    text: "Jiayu starts his Ph.D. journey in Comparative Biomedical Sciences Program!" },
 
   { date: "2026.10.15", place: "University of Florida", icon: "research",
     text: "Jiayu started as an OPS Research Assistant in the Department of Infectious Diseases and Immunology!" },
@@ -31,12 +31,12 @@ window.MILESTONES = [
     text: "Jiayu graduated with his M.S. in Food Science and Technology and a minor in Statistics!",
     photo: { src: "assets/images/graduation-ms.jpg", alt: "Jiayu Tang in a graduation gown holding a mortarboard" } },
   { date: "2026.5.11", place: "University of Nebraska-Lincoln", icon: "defense",
-    text: "Jiayu completed his M.Sc. thesis defense!",
+    text: "Jiayu completed his M.Sc. thesis defense!", link: "https://digitalcommons.unl.edu/cgi/viewcontent.cgi?params=/context/foodscidiss/article/1169/&path_info=Jiayu_Tang_MS_Thesis.pdf",
     photo: { src: "assets/images/milestones/2026-05-11-thesis-defense.jpg", alt: "Jiayu Tang with five lab mates beside the title slide of his M.Sc. thesis defense" } },
   { date: "2026.3.22", place: "University of Nebraska-Lincoln", icon: "funding",
-    text: "Jiayu received the Chancellor's Graduate Research Grant from the Graduate Student Assembly!" },
+    text: "Jiayu received the Chancellor's Graduate Research Grant with his clinical trial research!" },
 
-  { date: "2025.9", place: "University of Nebraska-Lincoln", icon: "service",
+  { date: "2025.9.1", place: "University of Nebraska-Lincoln", icon: "service",
     text: "Jiayu became a Graduate Representative in the Graduate Student Assembly." },
   { date: "2025.5.7", place: "University of Nebraska-Lincoln", icon: "award",
     text: "Jiayu received the Excellence in the Department of Food Science and Technology award!",

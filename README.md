@@ -1,7 +1,7 @@
 # Jiayu Tang – Personal Website
 
-A personal research website. Home has exactly four sections (Who I am ·
-Selected Work · My Research Philosophy · Contact); About carries the short bio,
+A personal research website. Home has exactly four sections (Now and Path ·
+Current Research Focus · News · Contact); About carries the short bio,
 the four-stage trajectory, and the closing statement of the research mindset.
 All diagrams are inline SVG animated with CSS and respect `prefers-reduced-motion`. Plain HTML, CSS, and
 JavaScript with no build step, served by GitHub Pages from the `main` branch.
@@ -38,7 +38,7 @@ Live at <https://jiayutang859.github.io>.
 | `assets/script.js` | Mobile menu, scroll reveal, back-to-top, the 3D antibody inside any `.mol-panel`, and redirects from old single-page links (`/#publications` → the CV PDF) |
 | `Resume_Jiayu_Tang.pdf` / `CV_Jiayu_Tang.pdf` | Downloadable resume and full CV |
 | `assets/images/headshot.jpg` | Portrait (Home hero, social previews) |
-| `assets/images/milestones/` | Pictures for Milestones events, each 720 x 540 (4:3). Certificates and paper first pages are cropped JPGs; the original PDFs are not published |
+| `assets/images/milestones/` | Pictures for Milestones events, each 720 x 540 (4:3), enlarged on click. Certificates and paper first pages are cropped JPGs; the original PDFs are not published |
 | `assets/images/graduation-ms.jpg` | Graduation portrait (Milestones page, 2026); the full-resolution `local/Graduation_MS.JPG` is gitignored |
 | `assets/logos/` | Institution, journal, and tool logos (Wikimedia Commons, Simple Icons, official sites) |
 | `assets/milestones-data.js` / `assets/milestones.js` | Timeline entries for the Milestones page / the script that lays them out and draws the curve |
