@@ -42,6 +42,9 @@
     const a = el('a', '', ev.text);
     a.href = ev.link;
     if (/^https?:/.test(ev.link)) { a.target = '_blank'; a.rel = 'noopener'; }
+    const out = el('i', 'fas fa-arrow-up-right-from-square ms-out');
+    out.setAttribute('aria-hidden', 'true');
+    a.append(' ', out);
     p.append(a);
     return p;
   }
@@ -64,6 +67,23 @@
   }
   if (!root) return;
 
+  // Click a picture to enlarge it; Esc, the close button, or a click outside the picture closes it
+  const lightbox = el('dialog', 'lightbox');
+  lightbox.setAttribute('aria-label', 'Picture');
+  const close = el('button', 'lb-close');
+  close.type = 'button';
+  close.setAttribute('aria-label', 'Close');
+  const cross = el('i', 'fas fa-xmark');
+  cross.setAttribute('aria-hidden', 'true');
+  close.append(cross);
+  const big = el('img');
+  const figure = el('figure');
+  figure.append(big);
+  lightbox.append(close, figure);
+  close.addEventListener('click', () => lightbox.close());
+  lightbox.addEventListener('click', e => { if (e.target === lightbox) lightbox.close(); });
+  document.body.append(lightbox);
+
   function box(ev) {
     const li = el('li', 'ms-box');
     const icon = el('span', 'ms-icon');
@@ -79,7 +99,12 @@
       img.src = ev.photo.src;
       img.alt = ev.photo.alt || '';
       img.addEventListener('load', () => draw());
-      li.append(img);
+      const zoom = el('button', 'ms-zoom');
+      zoom.type = 'button';
+      zoom.setAttribute('aria-label', `Enlarge picture: ${img.alt || ev.text}`);
+      zoom.append(img);
+      zoom.addEventListener('click', () => { big.src = ev.photo.src; big.alt = img.alt; lightbox.showModal(); });
+      li.append(zoom);
     } else if (ev.photo && preview) li.append(el('span', 'ms-photo ms-photo-slot', 'Photo'));
     return li;
   }
